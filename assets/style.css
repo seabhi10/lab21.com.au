@@ -347,7 +347,15 @@ main { background: var(--paper); color: var(--ink); }
   color: inherit;
 }
 
-.product-card:hover {
+.product-list {
+  display: grid;
+  gap: 1rem;
+  max-width: 36rem;
+}
+
+.product-list .product-card { max-width: none; }
+
+a.product-card:hover {
   color: inherit;
   transform: translateY(-2px);
   box-shadow: 0 14px 40px rgba(18, 23, 28, 0.08);
@@ -374,6 +382,8 @@ main { background: var(--paper); color: var(--ink); }
   margin: 0 0 1rem;
   color: var(--ink-soft);
 }
+
+.product-card p:last-child { margin-bottom: 0; }
 
 .product-card .more {
   font-weight: 500;
@@ -483,6 +493,12 @@ main { background: var(--paper); color: var(--ink); }
 }
 
 .site-footer a:hover { color: var(--white); }
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+}
 
 /* Responsive */
 @media (max-width: 800px) {
