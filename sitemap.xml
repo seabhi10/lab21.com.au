@@ -2,6 +2,9 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://lab21.com.au/</loc><changefreq>monthly</changefreq><priority>1.0</priority></url>
   <url><loc>https://lab21.com.au/products/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://lab21.com.au/products/brainy/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://lab21.com.au/brainy/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://lab21.com.au/about/</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://lab21.com.au/brainy/privacy/</loc><changefreq>monthly</changefreq><priority>0.4</priority></url>
+  <url><loc>https://lab21.com.au/brainy/support/</loc><changefreq>monthly</changefreq><priority>0.4</priority></url>
+  <url><loc>https://lab21.com.au/brainy/terms/</loc><changefreq>monthly</changefreq><priority>0.4</priority></url>
 </urlset>
