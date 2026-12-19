@@ -350,7 +350,7 @@ main { background: var(--paper); color: var(--ink); }
 .product-list {
   display: grid;
   gap: 1rem;
-  max-width: 36rem;
+  max-width: 40rem;
 }
 
 .product-list .product-card { max-width: none; }
@@ -390,7 +390,16 @@ a.product-card:hover {
   font-size: 0.95rem;
 }
 
-.product-card .more::after { content: " →"; }
+a.product-card .more::after,
+.product-card a.more::after { content: " →"; }
+
+.product-card a.more {
+  text-decoration: none;
+}
+
+.product-card p a {
+  font-weight: 500;
+}
 
 /* Inner pages */
 .page-hero {
