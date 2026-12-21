@@ -397,6 +397,13 @@ a.product-card .more::after,
   text-decoration: none;
 }
 
+.product-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem 1.35rem;
+  align-items: center;
+}
+
 .product-card p a {
   font-weight: 500;
 }
