@@ -108,7 +108,7 @@ a:hover { color: var(--navy-pressed); }
 .status-pill {
   display: inline-flex;
   align-items: center;
-  margin: 0;
+  margin: 0 0 14px;
   padding: 8px 14px;
   border-radius: 999px;
   background: var(--navy-soft);
@@ -117,6 +117,21 @@ a:hover { color: var(--navy-pressed); }
   font-weight: 650;
   letter-spacing: 0.02em;
 }
+.store-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  background: #000;
+  color: #fff;
+  border-radius: 12px;
+  padding: 10px 16px 10px 12px;
+  min-width: 220px;
+  text-decoration: none;
+}
+.store-badge:hover { color: #fff; background: #1a1a1a; }
+.store-badge svg { width: 22px; height: 26px; flex: none; }
+.store-kicker { display: block; font-size: 11px; letter-spacing: 0.04em; opacity: 0.85; }
+.store-title { display: block; font-size: 16px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.1; }
 .store-note { margin: 10px 0 0; color: var(--muted); font-size: 14px; max-width: 28em; }
 
 .section { padding: 72px 0; }
