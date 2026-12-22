@@ -104,6 +104,33 @@ a:hover { color: var(--navy-pressed); }
   text-transform: uppercase;
 }
 .actions { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
+.download-panel {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 28px 36px;
+  align-items: flex-end;
+}
+.qr-card {
+  margin: 0;
+  width: 176px;
+  padding: 14px 14px 12px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+.qr-card img {
+  width: 148px;
+  height: 148px;
+  margin: 0 auto;
+}
+.qr-card figcaption {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.35;
+}
 
 .status-pill {
   display: inline-flex;
@@ -226,6 +253,7 @@ a:hover { color: var(--navy-pressed); }
   .hero { padding-top: 48px; }
   .site-header .wrap { min-height: 56px; }
   .brand { font-size: 16px; }
+  .download-panel { align-items: flex-start; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
