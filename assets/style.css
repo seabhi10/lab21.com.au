@@ -404,6 +404,31 @@ a.product-card .more::after,
   align-items: center;
 }
 
+.product-qr {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin: 0 0 1rem;
+}
+
+.product-qr img {
+  width: 88px;
+  height: 88px;
+  flex: none;
+  background: #fff;
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  padding: 5px;
+}
+
+.product-qr figcaption {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 0.92rem;
+  line-height: 1.4;
+  max-width: 12rem;
+}
+
 .product-card p a {
   font-weight: 500;
 }
