@@ -8,10 +8,12 @@
 <meta name="robots" content="noindex, nofollow">
 <link rel="canonical" href="https://lab21.com.au/fusion-corner/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" as="image" type="image/webp" href="images/banana-fritters-768.webp" imagesrcset="images/banana-fritters-480.webp 480w, images/banana-fritters-768.webp 768w" imagesizes="(max-width: 860px) calc(100vw - 28px), 420px" fetchpriority="high">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Fusion Corner — Kerala and South Indian takeaway in Edmondson Park">
 <meta property="og:description" content="Fusion Corner is a Kerala and South Indian takeaway and catering kitchen at 8 Krantz Rd, Edmondson Park NSW 2174. Call 0403 122 994.">
 <meta property="og:url" content="https://lab21.com.au/fusion-corner/">
+<meta property="og:image" content="https://lab21.com.au/fusion-corner/images/banana-fritters-768.jpg">
 <meta property="og:locale" content="en_AU">
 <link rel="stylesheet" href="styles.css">
 </head>
@@ -40,21 +42,6 @@
 
 <main id="content">
   <section class="hero" id="top" aria-labelledby="hero-title">
-    <div class="hero-art" aria-hidden="true">
-      <svg viewBox="0 0 720 640" preserveAspectRatio="xMidYMid slice">
-        <defs>
-          <linearGradient id="warm" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stop-color="#F4A261"/>
-            <stop offset="1" stop-color="#C45C26"/>
-          </linearGradient>
-        </defs>
-        <circle cx="520" cy="180" r="210" fill="#F5F5F7"/>
-        <circle cx="560" cy="420" r="168" fill="url(#warm)" opacity="0.18"/>
-        <circle cx="430" cy="300" r="92" fill="#C45C26" opacity="0.12"/>
-        <path d="M180 520c80-140 220-210 390-190" fill="none" stroke="#C45C26" stroke-width="1.5" opacity="0.35"/>
-        <path d="M210 548c90-120 230-176 380-154" fill="none" stroke="#1D1D1F" stroke-width="1" opacity="0.08"/>
-      </svg>
-    </div>
     <div class="wrap hero-grid">
       <div class="hero-copy">
         <p class="eyebrow">Takeaway and catering · Edmondson Park</p>
@@ -75,17 +62,13 @@
           <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=8%20Krantz%20Rd%2C%20Edmondson%20Park%20NSW%202174">Get directions</a>
         </div>
       </div>
-      <div class="hero-panel" aria-hidden="true">
-        <div class="panel-card">
-          <p class="panel-kicker">Visit</p>
-          <p class="panel-title">Edmondson Park</p>
-          <p class="panel-line">8 Krantz Rd</p>
-          <p class="panel-line">NSW 2174</p>
-          <div class="panel-rule"></div>
-          <p class="panel-kicker">Call</p>
-          <p class="panel-phone">0403 122 994</p>
-        </div>
-      </div>
+      <figure class="hero-photo">
+        <picture>
+          <source type="image/avif" srcset="images/banana-fritters-480.avif 480w, images/banana-fritters-768.avif 768w" sizes="(max-width: 860px) calc(100vw - 28px), 420px">
+          <source type="image/webp" srcset="images/banana-fritters-480.webp 480w, images/banana-fritters-768.webp 768w" sizes="(max-width: 860px) calc(100vw - 28px), 420px">
+          <img src="images/banana-fritters-768.jpg" srcset="images/banana-fritters-480.jpg 480w, images/banana-fritters-768.jpg 768w" sizes="(max-width: 860px) calc(100vw - 28px), 420px" width="768" height="1024" alt="Golden fried fritters resting in a metal strainer over a kitchen bench." fetchpriority="high" decoding="async">
+        </picture>
+      </figure>
     </div>
   </section>
 
@@ -96,15 +79,70 @@
         <h2 id="dishes-title">Popular dishes</h2>
         <p class="section-lead">Call 0403 122 994 to ask about today's menu.</p>
       </div>
-      <article class="feature-dish">
-        <p class="placeholder-label">Menu highlight</p>
-        <h3>Barramundi Fish Masala</h3>
-      </article>
+      <div class="photo-grid">
+        <figure class="photo-card">
+          <picture>
+            <source type="image/avif" srcset="images/barramundi-fish-masala-480.avif 480w, images/barramundi-fish-masala-800.avif 800w" sizes="(max-width: 860px) calc(100vw - 28px), 520px">
+            <source type="image/webp" srcset="images/barramundi-fish-masala-480.webp 480w, images/barramundi-fish-masala-800.webp 800w" sizes="(max-width: 860px) calc(100vw - 28px), 520px">
+            <img src="images/barramundi-fish-masala-800.jpg" srcset="images/barramundi-fish-masala-480.jpg 480w, images/barramundi-fish-masala-800.jpg 800w" sizes="(max-width: 860px) calc(100vw - 28px), 520px" width="800" height="1067" alt="Fish steaks coated in a reddish masala on a metal tray, with curry leaves." loading="lazy" decoding="async">
+          </picture>
+          <figcaption>Barramundi Fish Masala</figcaption>
+        </figure>
+        <figure class="photo-card">
+          <picture>
+            <source type="image/avif" srcset="images/banana-fritters-480.avif 480w, images/banana-fritters-768.avif 768w" sizes="(max-width: 520px) calc(100vw - 28px), (max-width: 860px) 50vw, 250px">
+            <source type="image/webp" srcset="images/banana-fritters-480.webp 480w, images/banana-fritters-768.webp 768w" sizes="(max-width: 520px) calc(100vw - 28px), (max-width: 860px) 50vw, 250px">
+            <img src="images/banana-fritters-768.jpg" srcset="images/banana-fritters-480.jpg 480w, images/banana-fritters-768.jpg 768w" sizes="(max-width: 520px) calc(100vw - 28px), (max-width: 860px) 50vw, 250px" width="768" height="1024" alt="Golden fried fritters resting in a metal strainer." loading="lazy" decoding="async">
+          </picture>
+          <figcaption>Banana fritters</figcaption>
+        </figure>
+        <figure class="photo-card">
+          <picture>
+            <source type="image/avif" srcset="images/appam-stew-480.avif 480w, images/appam-stew-800.avif 800w" sizes="(max-width: 520px) calc(100vw - 28px), (max-width: 860px) 50vw, 250px">
+            <source type="image/webp" srcset="images/appam-stew-480.webp 480w, images/appam-stew-800.webp 800w" sizes="(max-width: 520px) calc(100vw - 28px), (max-width: 860px) 50vw, 250px">
+            <img src="images/appam-stew-800.jpg" srcset="images/appam-stew-480.jpg 480w, images/appam-stew-800.jpg 800w" sizes="(max-width: 520px) calc(100vw - 28px), (max-width: 860px) 50vw, 250px" width="800" height="1032" alt="Soft appam topped with a creamy vegetable stew." loading="lazy" decoding="async">
+          </picture>
+          <figcaption>Appam</figcaption>
+        </figure>
+        <figure class="photo-card">
+          <picture>
+            <source type="image/avif" srcset="images/chicken-65-480.avif 480w, images/chicken-65-800.avif 800w" sizes="(max-width: 520px) calc(100vw - 28px), (max-width: 860px) 50vw, 250px">
+            <source type="image/webp" srcset="images/chicken-65-480.webp 480w, images/chicken-65-800.webp 800w" sizes="(max-width: 520px) calc(100vw - 28px), (max-width: 860px) 50vw, 250px">
+            <img src="images/chicken-65-800.jpg" srcset="images/chicken-65-480.jpg 480w, images/chicken-65-800.jpg 800w" sizes="(max-width: 520px) calc(100vw - 28px), (max-width: 860px) 50vw, 250px" width="800" height="1067" alt="Fried chicken pieces with sliced onion and a lemon wedge in a foil tray." loading="lazy" decoding="async">
+          </picture>
+        </figure>
+        <figure class="photo-card">
+          <picture>
+            <source type="image/avif" srcset="images/chicken-fry-480.avif 480w, images/chicken-fry-800.avif 800w" sizes="(max-width: 520px) calc(100vw - 28px), (max-width: 860px) 50vw, 250px">
+            <source type="image/webp" srcset="images/chicken-fry-480.webp 480w, images/chicken-fry-800.webp 800w" sizes="(max-width: 520px) calc(100vw - 28px), (max-width: 860px) 50vw, 250px">
+            <img src="images/chicken-fry-800.jpg" srcset="images/chicken-fry-480.jpg 480w, images/chicken-fry-800.jpg 800w" sizes="(max-width: 520px) calc(100vw - 28px), (max-width: 860px) 50vw, 250px" width="800" height="1067" alt="Fried chicken pieces with curry leaves in a metal strainer." loading="lazy" decoding="async">
+          </picture>
+        </figure>
+        <figure class="photo-card">
+          <picture>
+            <source type="image/avif" srcset="images/curry-480.avif 480w, images/curry-800.avif 800w" sizes="(max-width: 520px) calc(100vw - 28px), (max-width: 860px) 50vw, 250px">
+            <source type="image/webp" srcset="images/curry-480.webp 480w, images/curry-800.webp 800w" sizes="(max-width: 520px) calc(100vw - 28px), (max-width: 860px) 50vw, 250px">
+            <img src="images/curry-800.jpg" srcset="images/curry-480.jpg 480w, images/curry-800.jpg 800w" sizes="(max-width: 520px) calc(100vw - 28px), (max-width: 860px) 50vw, 250px" width="800" height="1067" alt="A clay pot of brown curry garnished with curry leaves." loading="lazy" decoding="async">
+          </picture>
+        </figure>
+        <figure class="photo-card">
+          <picture>
+            <source type="image/avif" srcset="images/fish-fry-480.avif 480w, images/fish-fry-800.avif 800w" sizes="(max-width: 520px) calc(100vw - 28px), (max-width: 860px) 50vw, 250px">
+            <source type="image/webp" srcset="images/fish-fry-480.webp 480w, images/fish-fry-800.webp 800w" sizes="(max-width: 520px) calc(100vw - 28px), (max-width: 860px) 50vw, 250px">
+            <img src="images/fish-fry-800.jpg" srcset="images/fish-fry-480.jpg 480w, images/fish-fry-800.jpg 800w" sizes="(max-width: 520px) calc(100vw - 28px), (max-width: 860px) 50vw, 250px" width="800" height="1067" alt="Whole fish frying in a pan." loading="lazy" decoding="async">
+          </picture>
+        </figure>
+        <figure class="photo-card">
+          <picture>
+            <source type="image/avif" srcset="images/prawn-masala-480.avif 480w, images/prawn-masala-768.avif 768w" sizes="(max-width: 520px) calc(100vw - 28px), (max-width: 860px) 50vw, 250px">
+            <source type="image/webp" srcset="images/prawn-masala-480.webp 480w, images/prawn-masala-768.webp 768w" sizes="(max-width: 520px) calc(100vw - 28px), (max-width: 860px) 50vw, 250px">
+            <img src="images/prawn-masala-768.jpg" srcset="images/prawn-masala-480.jpg 480w, images/prawn-masala-768.jpg 768w" sizes="(max-width: 520px) calc(100vw - 28px), (max-width: 860px) 50vw, 250px" width="768" height="1024" alt="Prawns in a thick red sauce in a metal bowl, with garlic and curry leaves nearby." loading="lazy" decoding="async">
+          </picture>
+        </figure>
+      </div>
       <ul class="dish-list">
         <li>Biryani</li>
-        <li>Banana fritters</li>
         <li>Beef roast</li>
-        <li>Appam</li>
         <li>Chicken 65</li>
         <li>Fish molee</li>
         <li>Mutton stew</li>
@@ -115,10 +153,19 @@
 
   <section class="section" id="catering" aria-labelledby="catering-title">
     <div class="wrap catering-grid">
-      <div class="section-head">
-        <p class="eyebrow">Service</p>
-        <h2 id="catering-title">Takeaway and catering</h2>
-        <p class="section-lead">Takeaway to collect, and catering for parties and events.</p>
+      <div>
+        <div class="section-head">
+          <p class="eyebrow">Service</p>
+          <h2 id="catering-title">Takeaway and catering</h2>
+          <p class="section-lead">Takeaway to collect, and catering for parties and events.</p>
+        </div>
+        <figure class="catering-photo">
+          <picture>
+            <source type="image/avif" srcset="images/catering-trays-480.avif 480w, images/catering-trays-800.avif 800w" sizes="(max-width: 860px) calc(100vw - 28px), 480px">
+            <source type="image/webp" srcset="images/catering-trays-480.webp 480w, images/catering-trays-800.webp 800w" sizes="(max-width: 860px) calc(100vw - 28px), 480px">
+            <img src="images/catering-trays-800.jpg" srcset="images/catering-trays-480.jpg 480w, images/catering-trays-800.jpg 800w" sizes="(max-width: 860px) calc(100vw - 28px), 480px" width="800" height="1067" alt="Foil trays of fried snacks, including ring-shaped fritters and elongated fritters." loading="lazy" decoding="async">
+          </picture>
+        </figure>
       </div>
       <div class="service-cards">
         <article class="service-card">
