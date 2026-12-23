@@ -147,6 +147,16 @@ nav a[aria-current="page"] { font-weight: 500; }
   color: var(--ink);
 }
 
+/* Bridge the visual gap under Products so the pointer can reach the items. */
+.submenu::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 100%;
+  height: 0.5rem;
+}
+
 .nav-item:hover .submenu,
 .nav-item:focus-within .submenu {
   display: block;
