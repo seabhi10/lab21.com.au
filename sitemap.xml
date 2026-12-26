@@ -7,4 +7,12 @@
   <url><loc>https://lab21.com.au/brainy/privacy/</loc><changefreq>monthly</changefreq><priority>0.4</priority></url>
   <url><loc>https://lab21.com.au/brainy/support/</loc><changefreq>monthly</changefreq><priority>0.4</priority></url>
   <url><loc>https://lab21.com.au/brainy/terms/</loc><changefreq>monthly</changefreq><priority>0.4</priority></url>
+  <url><loc>https://lab21.com.au/notes/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://lab21.com.au/how-i-work/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://lab21.com.au/brainy/parents/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://lab21.com.au/brainy/privacy-plain/</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://lab21.com.au/brainy/curriculum/</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://lab21.com.au/help/</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://lab21.com.au/notes/doctrace/</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://lab21.com.au/notes/guard21/</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
 </urlset>
