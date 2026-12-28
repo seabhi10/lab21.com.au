@@ -7,6 +7,7 @@
   --white: #fffcf7;
   --gold: #e8c07a;
   --gold-deep: #c4923a;
+  --gold-label: #7d5a1c;
   --rule: rgba(18, 23, 28, 0.12);
   --serif: "Fraunces", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
   --sans: "Outfit", "Avenir Next", "Segoe UI", system-ui, sans-serif;
@@ -153,7 +154,7 @@ body.page .site-footer { margin-top: auto; }
   font-size: 0.78rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--gold-deep);
+  color: var(--gold-label);
   margin: 0 0 1.1rem;
   font-weight: 500;
 }
@@ -270,7 +271,7 @@ body.page .site-footer { margin-top: auto; }
   font-family: var(--sans);
   font-size: 0.78rem;
   letter-spacing: 0.14em;
-  color: var(--gold-deep);
+  color: var(--gold-label);
   font-weight: 500;
   margin-bottom: 0.7rem;
 }
@@ -286,7 +287,7 @@ body.page .site-footer { margin-top: auto; }
   font-size: 0.78rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--gold-deep);
+  color: var(--gold-label);
   font-weight: 500;
 }
 
@@ -298,11 +299,11 @@ body.page .site-footer { margin-top: auto; }
 }
 
 .contact-email a {
-  text-decoration: none;
+  text-decoration: underline;
 }
 
 .contact-email a:hover {
-  color: var(--gold-deep);
+  color: var(--gold-label);
 }
 
 .contact-secondary {
@@ -310,6 +311,9 @@ body.page .site-footer { margin-top: auto; }
 }
 
 .contact-secondary a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
   color: var(--ink-soft);
 }
 
