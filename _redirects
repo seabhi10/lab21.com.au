@@ -1,0 +1,19 @@
+# Moved Lab21 content. Same paths on abhishekjoseph.com.
+# Do not redirect the studio homepage or /fusion-corner/.
+
+/about https://abhishekjoseph.com/about/ 301
+/about/ https://abhishekjoseph.com/about/ 301
+/products https://abhishekjoseph.com/products/ 301
+/products/ https://abhishekjoseph.com/products/ 301
+/products/brainy https://abhishekjoseph.com/products/brainy/ 301
+/products/brainy/ https://abhishekjoseph.com/products/brainy/ 301
+/products/study-ai https://abhishekjoseph.com/products/study-ai/ 301
+/products/study-ai/ https://abhishekjoseph.com/products/study-ai/ 301
+/brainy https://abhishekjoseph.com/brainy/ 301
+/brainy/ https://abhishekjoseph.com/brainy/ 301
+/brainy/privacy https://abhishekjoseph.com/brainy/privacy/ 301
+/brainy/privacy/ https://abhishekjoseph.com/brainy/privacy/ 301
+/brainy/support https://abhishekjoseph.com/brainy/support/ 301
+/brainy/support/ https://abhishekjoseph.com/brainy/support/ 301
+/brainy/terms https://abhishekjoseph.com/brainy/terms/ 301
+/brainy/terms/ https://abhishekjoseph.com/brainy/terms/ 301
