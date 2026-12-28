@@ -12,12 +12,14 @@
   --sans: "Outfit", "Avenir Next", "Segoe UI", system-ui, sans-serif;
   --max: 1080px;
   --gap: clamp(1.25rem, 4vw, 2.5rem);
+  --header-offset: 5.75rem;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: var(--header-offset);
 }
 
 body {
@@ -193,11 +195,6 @@ body.page .site-footer { margin-top: auto; }
 }
 
 /* Sections */
-.hero,
-.section {
-  scroll-margin-top: 5.5rem;
-}
-
 .section {
   padding: clamp(3.5rem, 8vw, 6.5rem) 0;
 }
@@ -377,6 +374,8 @@ body.page .site-footer { margin-top: auto; }
 }
 
 @media (max-width: 640px) {
+  :root { --header-offset: 8.25rem; }
+
   .header-inner,
   .site-header .wrap {
     flex-wrap: wrap;
@@ -390,9 +389,6 @@ body.page .site-footer { margin-top: auto; }
   }
 
   nav a { font-size: 0.9rem; }
-
-  .hero,
-  .section { scroll-margin-top: 7.5rem; }
 
   .hero { padding-top: 3.2rem; }
   .hero h1 { max-width: none; }
