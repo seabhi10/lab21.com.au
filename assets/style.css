@@ -359,8 +359,11 @@ body.page .site-footer { margin-top: auto; }
 }
 
 .contact-email a {
+  display: inline-block;
+  max-width: 100%;
   text-decoration: underline;
   text-underline-offset: 0.14em;
+  overflow-wrap: anywhere;
 }
 
 .section-ink .contact-email a:hover {
@@ -516,6 +519,10 @@ body.page .site-footer { margin-top: auto; }
 @media (max-width: 360px) {
   nav a { font-size: 0.86rem; padding: 0 0.2rem; }
   .enquire { padding-inline: 0.9rem; }
+}
+
+@media (max-width: 359px) {
+  .contact-email { font-size: 1.7rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
