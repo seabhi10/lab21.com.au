@@ -12,7 +12,7 @@ enabled = true
 #   wrangler secret put RESEND_API_KEY
 #   wrangler secret put TO_EMAIL
 
-# Replace the placeholder IDs before deploy. See worker/README.md.
+# See worker/README.md. Keep rate-limit namespace_id 1001.
 [[ratelimits]]
 name = "ENQUIRY_RATE_LIMIT"
 namespace_id = "1001"
@@ -23,4 +23,4 @@ namespace_id = "1001"
 
 [[kv_namespaces]]
 binding = "ENQUIRY_DAILY"
-id = "REPLACE_WITH_KV_NAMESPACE_ID"
+id = "1ef9b6a392734d5ea8267491733a47ee"

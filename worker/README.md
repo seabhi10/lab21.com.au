@@ -1,22 +1,17 @@
 # Lab21 enquiry Worker
 
-This Worker receives the Lab21 homepage enquiry form and emails it through Resend. It is separate from the static site. Do not deploy it from this redesign pull request.
+This Worker receives the Lab21 homepage enquiry form and emails it through Resend. It is separate from the static site. The Worker from this redesign is already deployed on Abhishek's Cloudflare account as `lab21-enquiry`. Do not deploy it again from this pull request.
 
 ## Endpoint
 
-The homepage form posts to `https://lab21-enquiry.abhishek-joseph.workers.dev/`. That URL is a placeholder until the Worker is deployed. Change it in one place on the form: the `action` and `data-endpoint` attributes in `index.html`. If that URL changes, also update the Content Security Policy `connect-src` and `form-action` values in `index.html`.
+The Worker is deployed at `https://lab21-enquiry.abhishek-joseph.workers.dev/`. That URL is the live endpoint, not a placeholder. The homepage form already posts there through the `action` and `data-endpoint` attributes in `index.html`. If that URL ever changes, update those attributes and the Content Security Policy `connect-src` and `form-action` values in `index.html`.
 
 ## Setup
 
-1. Create the KV namespace and copy the ID it prints:
-   ```bash
-   npx wrangler kv namespace create ENQUIRY_DAILY
-   ```
-2. In `worker/wrangler.toml`, replace the placeholders:
-   - `[[kv_namespaces]]` `id = "REPLACE_WITH_KV_NAMESPACE_ID"` with the KV namespace ID.
-   - `[[ratelimits]]` `namespace_id = "1001"` with a rate-limit namespace ID that is unique in the Cloudflare account. The binding name stays `ENQUIRY_RATE_LIMIT`. It allows 5 requests per 60 seconds, keyed in the Worker on `CF-Connecting-IP`.
-3. In `worker/`, run `npx wrangler deploy` only when you intend to publish the Worker.
-4. Set secrets, never commit them:
+1. The `ENQUIRY_DAILY` KV namespace ID in `worker/wrangler.toml` is `1ef9b6a392734d5ea8267491733a47ee`.
+2. Keep `[[ratelimits]]` `namespace_id = "1001"`. The binding name stays `ENQUIRY_RATE_LIMIT`. It allows 5 requests per 60 seconds, keyed in the Worker on `CF-Connecting-IP`.
+3. Do not run `npx wrangler deploy` from this pull request. The Worker is already deployed.
+4. Secrets are set on the deployed Worker and must never be committed:
    - `npx wrangler secret put RESEND_API_KEY`
    - `npx wrangler secret put TO_EMAIL` — Abhishek's Gmail
 5. From address: `Lab21 Enquiries <enquiries@lab21.com.au>`. Resend already has lab21.com.au DKIM records.
