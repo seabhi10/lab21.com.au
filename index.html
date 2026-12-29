@@ -255,8 +255,8 @@
 
 <section class="section" id="who" aria-labelledby="who-heading">
 <div class="wrap who-grid">
-<h2 id="who-heading">Who runs Lab21</h2>
-<p class="who-line">Lab21 is run by Abhishek Joseph. You deal with the person who designs and builds your website.</p>
+<h2 id="who-heading">Working with Lab21</h2>
+<p class="who-line">From your first message to launch and beyond, one dedicated person is on hand to help and get things done.</p>
 </div>
 </section>
 
@@ -313,6 +313,11 @@
 <p class="field-error" id="error-email" hidden></p>
 </div>
 <div class="field">
+<label for="enquiry-phone">Phone number (required)</label>
+<input id="enquiry-phone" name="phone" type="tel" autocomplete="tel" maxlength="30">
+<p class="field-error" id="error-phone" hidden></p>
+</div>
+<div class="field">
 <label for="enquiry-business">Business name</label>
 <input id="enquiry-business" name="business" type="text" autocomplete="organization" maxlength="120">
 <p class="field-error" id="error-business" hidden></p>
@@ -328,6 +333,7 @@
 <label class="chip"><input type="radio" name="service" value="Ongoing care"> Ongoing care</label>
 <label class="chip"><input type="radio" name="service" value="A consistent look"> A consistent look</label>
 <label class="chip"><input type="radio" name="service" value="Not sure yet"> Not sure yet</label>
+<label class="chip"><input type="radio" name="service" value="Privacy request"> Privacy request</label>
 <p class="field-error" id="error-service" hidden></p>
 </fieldset>
 <div class="field">
@@ -339,6 +345,7 @@
 <label for="enquiry-confirm">Leave this field empty</label>
 <input id="enquiry-confirm" name="company_website_confirm" type="text" tabindex="-1" autocomplete="off">
 </div>
+<input type="hidden" name="form_version" value="2">
 <input type="hidden" name="page" id="enquiry-page" value="https://lab21.com.au/#enquire">
 <p class="form-alert" id="form-alert" hidden></p>
 <button class="enquire send" type="submit">Send enquiry</button>
@@ -346,7 +353,7 @@
 </form>
 <div class="enquiry-success" id="enquiry-success" hidden tabindex="-1" role="status">
 <h3>Thank you. Your enquiry has been sent.</h3>
-<p>Lab21 will reply by email.</p>
+<p id="enquiry-success-reply">Lab21 will reply by email or phone.</p>
 </div>
 </div>
 </div>
@@ -365,7 +372,7 @@
 <footer class="site-footer">
 <div class="wrap">
 <p class="footer-brand">Lab21</p>
-<span>© 2026 Lab21 · Abhishek Joseph</span>
+<span>© 2026 Lab21</span>
 <span class="footer-links">
 <a href="/#services">Services</a>
 <a href="/#craft">Craft</a>
@@ -377,6 +384,6 @@
 </span>
 </div>
 </footer>
-<script src="/assets/site.js" defer></script>
+<script src="/assets/site-phone-v2.js" defer></script>
 </body>
 </html>
