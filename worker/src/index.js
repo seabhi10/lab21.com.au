@@ -388,6 +388,16 @@ async function handleRequestInner(request, env) {
   }
 
   const ip = clientIp(request);
+  const localDev = env.ENQUIRY_LOCAL_DEV === "true" || env.ENQUIRY_LOCAL_DEV === "1";
+  if (!env.ENQUIRY_RATE_LIMIT || !env.ENQUIRY_DAILY) {
+    if (!localDev) {
+      logCode("config_missing");
+      return html
+        ? htmlPage("Please try again", "<p>Please try again in a moment.</p>", 500)
+        : json({ ok: false, error: "Please try again in a moment." }, 500, origin);
+    }
+  }
+
   if (env.ENQUIRY_RATE_LIMIT) {
     const result = await env.ENQUIRY_RATE_LIMIT.limit({ key: ip });
     if (!result.success) {
@@ -396,28 +406,33 @@ async function handleRequestInner(request, env) {
         ? htmlPage("Please wait", "<p>Too many attempts. Please wait a little and try again.</p>", 429)
         : json({ ok: false, error: "Too many attempts. Please wait a little and try again." }, 429, origin);
     }
-  } else if (memoryLimited(ip)) {
+  } else if (localDev && memoryLimited(ip)) {
     logCode("rate_limited");
     return html
-        ? htmlPage("Please wait", "<p>Too many attempts. Please wait a little and try again.</p>", 429)
+      ? htmlPage("Please wait", "<p>Too many attempts. Please wait a little and try again.</p>", 429)
       : json({ ok: false, error: "Too many attempts. Please wait a little and try again." }, 429, origin);
   }
 
-  if (await dailyCapReached(env)) {
+  if (env.ENQUIRY_DAILY && await dailyCapReached(env)) {
     logCode("rate_limited");
     return html
-        ? htmlPage("Please wait", "<p>Too many attempts. Please wait a little and try again.</p>", 429)
+      ? htmlPage("Please wait", "<p>Too many attempts. Please wait a little and try again.</p>", 429)
       : json({ ok: false, error: "Too many attempts. Please wait a little and try again." }, 429, origin);
   }
 
   try {
     await sendEmail(env, checked.data);
-    await recordDailySend(env);
   } catch {
     logCode("send_failed");
     return html
       ? htmlPage("Please try again", "<p>Please try again in a moment.</p>", 500)
       : json({ ok: false, error: "Please try again in a moment." }, 500, origin);
+  }
+
+  try {
+    await recordDailySend(env);
+  } catch {
+    logCode("daily_write_failed");
   }
 
   return html

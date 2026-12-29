@@ -1,8 +1,16 @@
 import { handleRequest, validateEnquiry, escapeHtml, isValidEmail, isAllowedWebsite } from "./src/index.js";
 
+const store = new Map();
 const env = {
   RESEND_API_KEY: "test-key",
   TO_EMAIL: "owner@example.com",
+  ENQUIRY_RATE_LIMIT: {
+    async limit() { return { success: true }; },
+  },
+  ENQUIRY_DAILY: {
+    async get(key) { return store.get(key) || null; },
+    async put(key, value) { store.set(key, value); },
+  },
 };
 
 let sent = [];
@@ -145,12 +153,24 @@ assert(formHtml.includes("https://lab21.com.au/"), "HTML success links home");
 assert(form.headers.get("Content-Security-Policy"), "HTML pages send CSP");
 assert(form.headers.get("Referrer-Policy") === "strict-origin-when-cross-origin", "HTML pages send referrer policy");
 
+const missingBindings = await handleRequest(request(valid, { ip: "203.0.113.30" }), {
+  RESEND_API_KEY: "test-key",
+  TO_EMAIL: "owner@example.com",
+});
+assert(missingBindings.status === 500, "fails closed when production bindings are missing");
+assert(logs.some((line) => line.includes("config_missing")), "missing bindings log a generic code");
+
+const localEnv = {
+  RESEND_API_KEY: "test-key",
+  TO_EMAIL: "owner@example.com",
+  ENQUIRY_LOCAL_DEV: "true",
+};
 let limited = false;
 for (let i = 0; i < 6; i += 1) {
-  const response = await handleRequest(request(valid, { ip: "203.0.113.99" }), env);
+  const response = await handleRequest(request(valid, { ip: "203.0.113.99" }), localEnv);
   if (response.status === 429) limited = true;
 }
-assert(limited, "rate limits a noisy IP with the in-memory fallback");
+assert(limited, "rate limits a noisy IP with the in-memory fallback in local dev");
 
 const bindingEnv = {
   ...env,
@@ -164,17 +184,23 @@ const bindingEnv = {
 const bindingLimited = await handleRequest(request(valid, { ip: "203.0.113.40" }), bindingEnv);
 assert(bindingLimited.status === 429, "uses the rate-limit binding when present");
 
-const store = new Map();
-const kvEnv = {
+store.set(`sends:${new Date().toISOString().slice(0, 10)}`, "50");
+const capped = await handleRequest(request(valid, { ip: "203.0.113.41" }), env);
+assert(capped.status === 429, "enforces the daily KV cap");
+store.delete(`sends:${new Date().toISOString().slice(0, 10)}`);
+
+sent = [];
+const failingKv = {
   ...env,
   ENQUIRY_DAILY: {
-    async get(key) { return store.get(key) || null; },
-    async put(key, value) { store.set(key, value); },
+    async get() { return "0"; },
+    async put() { throw new Error("kv-write"); },
   },
 };
-store.set(`sends:${new Date().toISOString().slice(0, 10)}`, "50");
-const capped = await handleRequest(request(valid, { ip: "203.0.113.41" }), kvEnv);
-assert(capped.status === 429, "enforces the daily KV cap");
+const kvWrite = await handleRequest(request(valid, { ip: "203.0.113.42" }), failingKv);
+assert(kvWrite.status === 200, "returns success when the daily counter write fails after send");
+assert(sent.length === 1, "still sends when the daily counter write fails");
+assert(logs.some((line) => line.includes("daily_write_failed") && !line.includes("kv-write")), "logs a generic daily write failure");
 
 assert(!logs.some((line) => line.includes("jane@example.com") || line.includes("We need a new site")), "logs never include enquiry content");
 

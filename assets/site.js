@@ -176,8 +176,7 @@
       pauseBtn.hidden = true;
     } else {
       pauseBtn.addEventListener("click", function () {
-        var paused = pauseBtn.getAttribute("aria-pressed") !== "true";
-        pauseBtn.setAttribute("aria-pressed", paused ? "true" : "false");
+        var paused = !marquee.classList.contains("is-paused");
         pauseBtn.textContent = paused ? "Play" : "Pause";
         marquee.classList.toggle("is-paused", paused);
       });

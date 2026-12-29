@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; connect-src 'self' https://lab21-enquiry.abhishek-joseph.workers.dev; form-action 'self' https://lab21-enquiry.abhishek-joseph.workers.dev; base-uri 'self'; frame-ancestors 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; connect-src 'self' https://lab21-enquiry.abhishek-joseph.workers.dev; form-action 'self' https://lab21-enquiry.abhishek-joseph.workers.dev; base-uri 'self'">
 <title>Lab21 — websites for small businesses</title>
 <meta name="description" content="Lab21 designs websites for small businesses in Australia. Clear pages, a steady look, and a simple way for people to enquire.">
 <link rel="canonical" href="https://lab21.com.au/">
@@ -154,24 +154,24 @@
 <p class="specimen-kicker">Specimen</p>
 <h3 id="colour-specimen-title">Colour</h3>
 <div class="colour-list">
-<button class="colour-swatch" type="button" aria-pressed="false" data-role="Main background">
-<span class="swatch-lg paper"></span>
-<span class="swatch-copy"><strong>Paper</strong> · #f3eee6 · ink 15.61:1</span>
+<button class="colour-swatch paper" type="button" aria-pressed="false" data-role="Main background">
+<span class="swatch-name">Paper</span>
+<span class="swatch-meta"><span>#f3eee6</span><span>Ink text: 15.61:1</span></span>
 <span class="swatch-check" aria-hidden="true"></span>
 </button>
-<button class="colour-swatch" type="button" aria-pressed="false" data-role="Alternate background">
-<span class="swatch-lg paper-2"></span>
-<span class="swatch-copy"><strong>Paper 2</strong> · #eae3d8 · ink 14.14:1</span>
+<button class="colour-swatch paper-2" type="button" aria-pressed="false" data-role="Alternate background">
+<span class="swatch-name">Paper 2</span>
+<span class="swatch-meta"><span>#eae3d8</span><span>Ink text: 14.14:1</span></span>
 <span class="swatch-check" aria-hidden="true"></span>
 </button>
-<button class="colour-swatch" type="button" aria-pressed="false" data-role="Text and ink bands">
-<span class="swatch-lg ink"></span>
-<span class="swatch-copy"><strong>Ink</strong> · #12171c · paper 15.61:1</span>
+<button class="colour-swatch ink" type="button" aria-pressed="false" data-role="Text and ink bands">
+<span class="swatch-name">Ink</span>
+<span class="swatch-meta"><span>#12171c</span><span>Paper text: 15.61:1</span></span>
 <span class="swatch-check" aria-hidden="true"></span>
 </button>
-<button class="colour-swatch" type="button" aria-pressed="false" data-role="Marker highlight">
-<span class="swatch-lg gold"></span>
-<span class="swatch-copy"><strong>Gold</strong> · #e8c07a · ink 10.52:1</span>
+<button class="colour-swatch gold" type="button" aria-pressed="false" data-role="Marker highlight">
+<span class="swatch-name">Gold</span>
+<span class="swatch-meta"><span>#e8c07a</span><span>Ink text: 10.52:1</span></span>
 <span class="swatch-check" aria-hidden="true"></span>
 </button>
 </div>
@@ -211,10 +211,12 @@
 </div>
 </div>
 <div class="marquee">
-<button class="marquee-pause" type="button" aria-pressed="false">Pause</button>
+<button class="marquee-pause" type="button">Pause</button>
+<div class="marquee-viewport">
 <div class="marquee-track">
-<span>Structure · Type · Colour · Spacing · Mobile · Enquiry · Care · </span>
-<span aria-hidden="true">Structure · Type · Colour · Spacing · Mobile · Enquiry · Care · </span>
+<span>Structure · Type · Colour · Spacing · Mobile · Enquiry · Care ·&nbsp;</span>
+<span aria-hidden="true">Structure · Type · Colour · Spacing · Mobile · Enquiry · Care ·&nbsp;</span>
+</div>
 </div>
 </div>
 </section>
@@ -289,6 +291,7 @@
 </section>
 
 <section class="section section-ink" id="enquire" aria-labelledby="enquire-heading">
+<span id="contact" class="anchor-alias"></span>
 <div class="wrap enquire-close">
 <div class="enquire-layout">
 <div class="section-head">

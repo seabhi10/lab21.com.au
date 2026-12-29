@@ -32,9 +32,10 @@ The homepage form posts to `https://lab21-enquiry.abhishek-joseph.workers.dev/`.
 - Email must be one plain address. Commas, semicolons, angle brackets, quotes, spaces and control characters are rejected.
 - A filled honeypot returns a fake success and does not send.
 - The start-timestamp check is a weak signal only. A timestamp under 3 seconds old is rejected. A missing timestamp is allowed so the form still works without JavaScript.
-- Per-IP rate limit: the Cloudflare binding allows 5 requests per 60 seconds. That binding is approximate and applies per location. If the binding is absent, the Worker falls back to an in-memory limit of 5 requests per IP every 60 seconds. The in-memory limit is per isolate, so it is not a global lock.
-- Daily cap: `ENQUIRY_DAILY` stores a counter keyed by UTC date, with a cap of 50 sends a day. KV is eventually consistent, so the cap is approximate. If the KV binding is absent, the daily cap is skipped.
-- Logs contain generic codes only, such as `send_failed`, `rate_limited`, `honeypot_drop` and `too_fast_drop`. Enquiry content is never logged.
+- Per-IP rate limit: the Cloudflare binding allows 5 requests per 60 seconds. That binding is approximate and applies per location. Production fails closed if `ENQUIRY_RATE_LIMIT` or `ENQUIRY_DAILY` is missing: the Worker does not send and returns a generic 500.
+- Local development only: set `ENQUIRY_LOCAL_DEV=true` in `.dev.vars` if you need the in-memory limit of 5 requests per IP every 60 seconds. Do not put that variable in `wrangler.toml`. The in-memory limit is per isolate, so it is not a global lock.
+- Daily cap: `ENQUIRY_DAILY` stores a counter keyed by UTC date, with a cap of 50 sends a day. KV is eventually consistent, so the cap is approximate. If the counter write fails after a successful send, the Worker still returns success and logs `daily_write_failed`.
+- Logs contain generic codes only, such as `send_failed`, `rate_limited`, `config_missing`, `daily_write_failed`, `honeypot_drop` and `too_fast_drop`. Enquiry content is never logged.
 
 ## Tests
 
