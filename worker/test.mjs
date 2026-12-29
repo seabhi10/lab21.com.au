@@ -1,0 +1,208 @@
+import { handleRequest, validateEnquiry, escapeHtml, isValidEmail, isAllowedWebsite } from "./src/index.js";
+
+const store = new Map();
+const env = {
+  RESEND_API_KEY: "test-key",
+  TO_EMAIL: "owner@example.com",
+  ENQUIRY_RATE_LIMIT: {
+    async limit() { return { success: true }; },
+  },
+  ENQUIRY_DAILY: {
+    async get(key) { return store.get(key) || null; },
+    async put(key, value) { store.set(key, value); },
+  },
+};
+
+let sent = [];
+const logs = [];
+const originalLog = console.log;
+console.log = (...args) => { logs.push(args.join(" ")); };
+
+globalThis.fetch = async (url, options) => {
+  sent.push({ url, body: JSON.parse(options.body) });
+  return new Response(JSON.stringify({ id: "email_1" }), { status: 200 });
+};
+
+function assert(condition, message) {
+  if (!condition) throw new Error(message);
+}
+
+function request(body, headers = {}) {
+  return new Request("https://lab21-enquiry.example/", {
+    method: "POST",
+    headers: {
+      Origin: "https://lab21.com.au",
+      Accept: "application/json",
+      "Content-Type": "application/json",
+      "CF-Connecting-IP": headers.ip || "203.0.113.10",
+      ...headers,
+    },
+    body: typeof body === "string" ? body : JSON.stringify(body),
+  });
+}
+
+const valid = {
+  name: "Jane Smith",
+  email: "jane@example.com",
+  business: "Smith Plumbing",
+  website: "https://example.com",
+  service: "A new website",
+  message: "We need a new site for the business.",
+  company_website_confirm: "",
+  started_at: Date.now() - 5000,
+};
+
+assert(escapeHtml("<b>") === "&lt;b&gt;", "escapes HTML");
+assert(validateEnquiry(valid).errors && Object.keys(validateEnquiry(valid).errors).length === 0, "valid payload");
+assert(validateEnquiry({ ...valid, email: "nope" }).errors.email, "rejects bad email");
+assert(!isValidEmail("jane@example.com, other@example.com"), "rejects comma emails");
+assert(!isValidEmail("Jane <jane@example.com>"), "rejects angle brackets");
+assert(!isValidEmail("jane @example.com"), "rejects spaces");
+assert(!isValidEmail("jane@example.com;"), "rejects semicolons");
+assert(isAllowedWebsite(""), "allows empty website");
+assert(isAllowedWebsite("https://example.com"), "allows https website");
+assert(!isAllowedWebsite("javascript:alert(1)"), "rejects non-http website");
+assert(validateEnquiry({ ...valid, name: 12 }).errors.name, "rejects non-string fields");
+
+const options = await handleRequest(new Request("https://lab21-enquiry.example/", {
+  method: "OPTIONS",
+  headers: { Origin: "https://lab21.com.au" },
+}), env);
+assert(options.status === 204, "handles OPTIONS");
+assert(options.headers.get("Access-Control-Allow-Origin") === "https://lab21.com.au", "CORS allow lab21");
+assert(options.headers.get("X-Content-Type-Options") === "nosniff", "sets nosniff");
+
+const blocked = await handleRequest(new Request("https://lab21-enquiry.example/", {
+  method: "OPTIONS",
+  headers: { Origin: "https://evil.example" },
+}), env);
+assert(blocked.status === 403, "blocks other origins");
+
+const missingOrigin = await handleRequest(request(valid, { Origin: "", ip: "203.0.113.21" }), env);
+assert(missingOrigin.status === 403, "rejects missing origin and referer");
+
+const refererOk = await handleRequest(request(valid, { Origin: "", Referer: "https://lab21.com.au/#enquire", ip: "203.0.113.22" }), env);
+assert(refererOk.status === 200, "allows lab21 referer when origin is missing");
+
+sent = [];
+const ok = await handleRequest(request(valid, { ip: "203.0.113.11" }), env);
+assert(ok.status === 200, "accepts JSON");
+assert((await ok.json()).ok === true, "JSON success body");
+assert(sent.length === 1, "sends one email");
+assert(sent[0].body.reply_to === "jane@example.com", "sets reply_to");
+assert(sent[0].body.html.includes("Reply-to (unverified, supplied by the visitor)"), "labels unverified reply-to");
+assert(sent[0].body.html.includes("Jane Smith"), "includes escaped name");
+
+sent = [];
+const honeypot = await handleRequest(request({ ...valid, company_website_confirm: "bot" }, { ip: "203.0.113.12" }), env);
+assert(honeypot.status === 200, "honeypot fake success");
+assert(sent.length === 0, "honeypot does not send");
+assert(logs.some((line) => line.includes("honeypot_drop") && !line.includes("bot")), "honeypot logs a generic counter");
+
+const fast = await handleRequest(request({ ...valid, started_at: Date.now() }, { ip: "203.0.113.13" }), env);
+assert(fast.status === 400, "rejects fast submit");
+assert(logs.some((line) => line.includes("too_fast_drop")), "too-fast logs a generic counter");
+
+const invalid = await handleRequest(request({ ...valid, message: "short" }, { ip: "203.0.113.14" }), env);
+assert(invalid.status === 400, "rejects short message");
+
+const formInvalid = await handleRequest(new Request("https://lab21-enquiry.example/", {
+  method: "POST",
+  headers: {
+    Origin: "https://lab21.com.au",
+    "Content-Type": "application/x-www-form-urlencoded",
+    Accept: "text/html",
+    "CF-Connecting-IP": "203.0.113.16",
+  },
+  body: new URLSearchParams({ ...valid, message: "short", started_at: String(Date.now() - 5000) }).toString(),
+}), env);
+assert(formInvalid.status === 400, "rejects short form message");
+const formInvalidHtml = await formInvalid.text();
+assert(formInvalidHtml.includes("Please check the enquiry and try again."), "HTML error page uses plain wording");
+assert(formInvalidHtml.includes("Use at least 10 characters."), "HTML error page lists the errors");
+assert(!formInvalidHtml.includes("highlighted fields"), "HTML error page does not mention highlights");
+assert(formInvalidHtml.includes("fonts.googleapis.com"), "Worker HTML pages load Fraunces and Outfit");
+
+const multipart = await handleRequest(new Request("https://lab21-enquiry.example/", {
+  method: "POST",
+  headers: {
+    Origin: "https://lab21.com.au",
+    "Content-Type": "multipart/form-data; boundary=abc",
+    Accept: "application/json",
+  },
+  body: "abc",
+}), env);
+assert(multipart.status === 415, "rejects multipart");
+
+const huge = await handleRequest(request("x".repeat(33 * 1024), { ip: "203.0.113.23" }), env);
+assert(huge.status === 413, "rejects bodies over 32 KB");
+
+const form = await handleRequest(new Request("https://lab21-enquiry.example/", {
+  method: "POST",
+  headers: {
+    Origin: "https://lab21.com.au",
+    "Content-Type": "application/x-www-form-urlencoded",
+    Accept: "text/html",
+    "CF-Connecting-IP": "203.0.113.15",
+  },
+  body: new URLSearchParams({ ...valid, started_at: String(Date.now() - 5000) }).toString(),
+}), env);
+assert(form.status === 200, "accepts form post");
+const formHtml = await form.text();
+assert(formHtml.includes("https://lab21.com.au/"), "HTML success links home");
+assert(form.headers.get("Content-Security-Policy"), "HTML pages send CSP");
+assert(form.headers.get("Referrer-Policy") === "strict-origin-when-cross-origin", "HTML pages send referrer policy");
+
+const missingBindings = await handleRequest(request(valid, { ip: "203.0.113.30" }), {
+  RESEND_API_KEY: "test-key",
+  TO_EMAIL: "owner@example.com",
+});
+assert(missingBindings.status === 500, "fails closed when production bindings are missing");
+assert(logs.some((line) => line.includes("config_missing")), "missing bindings log a generic code");
+
+const localEnv = {
+  RESEND_API_KEY: "test-key",
+  TO_EMAIL: "owner@example.com",
+  ENQUIRY_LOCAL_DEV: "true",
+};
+let limited = false;
+for (let i = 0; i < 6; i += 1) {
+  const response = await handleRequest(request(valid, { ip: "203.0.113.99" }), localEnv);
+  if (response.status === 429) limited = true;
+}
+assert(limited, "rate limits a noisy IP with the in-memory fallback in local dev");
+
+const bindingEnv = {
+  ...env,
+  ENQUIRY_RATE_LIMIT: {
+    async limit({ key }) {
+      assert(key === "203.0.113.40", "rate limit key is CF-Connecting-IP");
+      return { success: false };
+    },
+  },
+};
+const bindingLimited = await handleRequest(request(valid, { ip: "203.0.113.40" }), bindingEnv);
+assert(bindingLimited.status === 429, "uses the rate-limit binding when present");
+
+store.set(`sends:${new Date().toISOString().slice(0, 10)}`, "50");
+const capped = await handleRequest(request(valid, { ip: "203.0.113.41" }), env);
+assert(capped.status === 429, "enforces the daily KV cap");
+store.delete(`sends:${new Date().toISOString().slice(0, 10)}`);
+
+sent = [];
+const failingKv = {
+  ...env,
+  ENQUIRY_DAILY: {
+    async get() { return "0"; },
+    async put() { throw new Error("kv-write"); },
+  },
+};
+const kvWrite = await handleRequest(request(valid, { ip: "203.0.113.42" }), failingKv);
+assert(kvWrite.status === 200, "returns success when the daily counter write fails after send");
+assert(sent.length === 1, "still sends when the daily counter write fails");
+assert(logs.some((line) => line.includes("daily_write_failed") && !line.includes("kv-write")), "logs a generic daily write failure");
+
+assert(!logs.some((line) => line.includes("jane@example.com") || line.includes("We need a new site")), "logs never include enquiry content");
+
+console.log = originalLog;
+console.log("worker tests passed");

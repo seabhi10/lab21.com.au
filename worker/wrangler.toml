@@ -1,0 +1,26 @@
+name = "lab21-enquiry"
+main = "src/index.js"
+compatibility_date = "2026-12-29"
+
+[observability]
+enabled = true
+
+[observability.traces]
+enabled = true
+
+# Secrets, set after deploy and never stored here:
+#   wrangler secret put RESEND_API_KEY
+#   wrangler secret put TO_EMAIL
+
+# See worker/README.md. Keep rate-limit namespace_id 1001.
+[[ratelimits]]
+name = "ENQUIRY_RATE_LIMIT"
+namespace_id = "1001"
+
+  [ratelimits.simple]
+  limit = 5
+  period = 60
+
+[[kv_namespaces]]
+binding = "ENQUIRY_DAILY"
+id = "1ef9b6a392734d5ea8267491733a47ee"
