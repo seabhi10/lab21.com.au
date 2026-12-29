@@ -17,7 +17,7 @@ const SERVICES = new Set([
 ]);
 
 const MIN_FILL_MS = 3000;
-export const LEGACY_FORM_UNTIL = Date.parse("2027-01-12T00:00:00+11:00");
+const LEGACY_FORM_UNTIL = Date.parse("2027-01-12T00:00:00+11:00");
 const RATE_LIMIT = 5;
 const RATE_WINDOW_MS = 60 * 1000;
 const DAILY_CAP = 50;

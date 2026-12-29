@@ -1,5 +1,6 @@
-import { handleRequest, validateEnquiry, escapeHtml, isValidEmail, isValidPhone, isAllowedWebsite, LEGACY_FORM_UNTIL } from "./src/index.js";
+import { handleRequest, validateEnquiry, escapeHtml, isValidEmail, isValidPhone, isAllowedWebsite } from "./src/index.js";
 
+const LEGACY_FORM_UNTIL = Date.parse("2027-01-12T00:00:00+11:00");
 const BEFORE_CUTOFF = LEGACY_FORM_UNTIL - 1;
 const AT_CUTOFF = LEGACY_FORM_UNTIL;
 const realNow = Date.now;
