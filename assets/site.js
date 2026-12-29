@@ -6,12 +6,11 @@
   var dialog = document.getElementById("enquiry-dialog");
   var dialogSlot = document.getElementById("enquiry-dialog-slot");
   var success = document.getElementById("enquiry-success");
-  var started = document.getElementById("enquiry-started");
   var pageField = document.getElementById("enquiry-page");
   var lastOpener = null;
   var sending = false;
 
-  if (started) started.value = String(Date.now());
+  if (form) form.noValidate = true;
   if (pageField) pageField.value = window.location.href.split("#")[0] + "#enquire";
 
   function endpoint() {
@@ -117,7 +116,7 @@
   }
 
   function openEnquireFromHash() {
-    if (window.location.hash !== "#enquire") return;
+    if (window.location.hash !== "#enquire" && window.location.hash !== "#contact") return;
     openDialog(visibleEnquire(document.querySelector("[data-enquire]")));
     focusName();
   }
@@ -201,6 +200,22 @@
     }
   }
 
+  function normalizeWebsite(value) {
+    var website = String(value || "").trim();
+    if (!website) return "";
+    if (/^[a-zA-Z][a-zA-Z\d+.-]*:/.test(website)) return website;
+    return "https://" + website.replace(/^\/\//, "");
+  }
+
+  function isAllowedWebsite(value) {
+    try {
+      var url = new URL(value);
+      return url.protocol === "http:" || url.protocol === "https:";
+    } catch (error) {
+      return false;
+    }
+  }
+
   function validate() {
     var errors = {};
     var name = form.elements.name.value.trim();
@@ -215,6 +230,8 @@
     if (!message) errors.message = "Tell Lab21 a little about the website.";
     else if (message.length < 10) errors.message = "Use at least 10 characters.";
     else if (message.length > 3000) errors.message = "Use 3000 characters or fewer.";
+    var website = normalizeWebsite(form.elements.website.value);
+    if (website && !isAllowedWebsite(website)) errors.website = "Use a website address that starts with http:// or https://.";
     ["name", "email", "business", "website", "service", "message"].forEach(function (key) {
       fieldError(key, errors[key] || "");
     });
@@ -271,11 +288,10 @@
         name: form.elements.name.value.trim(),
         email: form.elements.email.value.trim(),
         business: form.elements.business.value.trim(),
-        website: form.elements.website.value.trim(),
+        website: normalizeWebsite(form.elements.website.value),
         service: (form.querySelector('input[name="service"]:checked') || {}).value || "",
         message: form.elements.message.value.trim(),
         company_website_confirm: form.elements.company_website_confirm.value,
-        started_at: Number(form.elements.started_at.value || Date.now()),
         page: form.elements.page.value
       };
       fetch(url, {
@@ -287,16 +303,29 @@
           return { response: response, data: data };
         });
       }).then(function (result) {
-        if (result.response.ok && result.data && result.data.ok) {
+        if (result.response.ok && result.data && result.data.ok === true) {
           form.hidden = true;
           success.hidden = false;
           success.focus();
           return;
         }
         if (result.response.status === 400 && result.data && result.data.errors) {
+          var unmatched = [];
           Object.keys(result.data.errors).forEach(function (key) {
-            fieldError(key, result.data.errors[key]);
+            var message = result.data.errors[key];
+            var field = form.querySelector("[name='" + key + "']");
+            var errorNode = document.getElementById("error-" + key);
+            if (field && errorNode) fieldError(key, message);
+            else unmatched.push(message);
           });
+          if (unmatched.length) {
+            var alert = document.getElementById("form-alert");
+            if (alert) {
+              alert.hidden = false;
+              alert.setAttribute("role", "alert");
+              alert.textContent = unmatched.join(" ");
+            }
+          }
           var firstInvalid = form.querySelector("[aria-invalid='true']");
           if (firstInvalid) firstInvalid.focus();
           return;

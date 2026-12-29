@@ -290,8 +290,8 @@
 </div>
 </section>
 
+<div id="contact" class="enquire-anchor">
 <section class="section section-ink" id="enquire" aria-labelledby="enquire-heading">
-<span id="contact" class="anchor-alias"></span>
 <div class="wrap enquire-close">
 <div class="enquire-layout">
 <div class="section-head">
@@ -300,7 +300,7 @@
 </div>
 <div id="enquiry-home">
 <!-- Enquiry endpoint: change this URL in the form action and data-endpoint after the Worker is deployed. -->
-<form id="enquiry-form" class="enquiry-form" action="https://lab21-enquiry.abhishek-joseph.workers.dev/" data-endpoint="https://lab21-enquiry.abhishek-joseph.workers.dev/" method="post" novalidate>
+<form id="enquiry-form" class="enquiry-form" action="https://lab21-enquiry.abhishek-joseph.workers.dev/" data-endpoint="https://lab21-enquiry.abhishek-joseph.workers.dev/" method="post">
 <p class="form-summary" id="form-summary" hidden></p>
 <div class="field">
 <label for="enquiry-name">Your name (required)</label>
@@ -319,7 +319,7 @@
 </div>
 <div class="field">
 <label for="enquiry-website">Current website</label>
-<input id="enquiry-website" name="website" type="text" autocomplete="url" inputmode="url" maxlength="200" placeholder="If you have one">
+<input id="enquiry-website" name="website" type="text" autocomplete="url" inputmode="url" maxlength="200" placeholder="https://example.com.au">
 <p class="field-error" id="error-website" hidden></p>
 </div>
 <fieldset class="field chips">
@@ -339,7 +339,6 @@
 <label for="enquiry-confirm">Leave this field empty</label>
 <input id="enquiry-confirm" name="company_website_confirm" type="text" tabindex="-1" autocomplete="off">
 </div>
-<input type="hidden" name="started_at" id="enquiry-started" value="">
 <input type="hidden" name="page" id="enquiry-page" value="https://lab21.com.au/#enquire">
 <p class="form-alert" id="form-alert" hidden></p>
 <button class="enquire send" type="submit">Send enquiry</button>
@@ -354,6 +353,7 @@
 <p class="contact-secondary"><a href="https://x.com/bstretweetz">Follow on X</a></p>
 </div>
 </section>
+</div>
 </main>
 <dialog class="enquiry-dialog" id="enquiry-dialog" aria-labelledby="dialog-heading">
 <div class="dialog-bar">

@@ -1013,12 +1013,7 @@ nav a {
 }
 .privacy-page p { max-width: 42rem; }
 
-.anchor-alias {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-}
+.enquire-anchor { margin: 0; padding: 0; }
 
 @media (min-width: 1000px) and (max-width: 1199px) {
   .enquire-layout .enquiry-form,
