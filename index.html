@@ -20,32 +20,64 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/style.css">
+<script>document.documentElement.classList.add("js");</script>
 </head>
 <body class="studio">
 <a class="skip" href="#content">Skip to content</a>
 <header class="site-header">
 <div class="wrap header-inner">
 <a class="brand" href="/">Lab21</a>
-<nav aria-label="Primary">
+<button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+<a class="enquire header-enquire" href="/#enquire" data-enquire>Enquire</a>
+<nav id="site-nav" aria-label="Primary">
 <a href="/#services">Services</a>
+<a href="/#craft">Craft</a>
 <a href="/#process">Process</a>
-<a href="/#contact">Contact</a>
-<a class="enquire" href="/#contact">Enquire</a>
+<a href="/#questions">Questions</a>
+<a href="/#enquire">Contact</a>
+<a class="enquire nav-enquire" href="/#enquire" data-enquire>Enquire</a>
 </nav>
 </div>
+<div class="scroll-progress" aria-hidden="true"></div>
 </header>
 <main id="content">
 <section class="hero" id="top" aria-labelledby="hero-heading">
-<div class="wrap hero-grid">
+<div class="wrap">
+<p class="eyebrow">Lab21 · Website design studio · Australia</p>
+<h1 id="hero-heading">Websites for <span class="mark">small</span> businesses.</h1>
+<div class="hero-lower">
 <div class="hero-copy">
-<p class="eyebrow">Lab21 · Australia</p>
-<h1 id="hero-heading">Websites for small businesses.</h1>
-</div>
-<div class="hero-aside">
 <p class="lead">Lab21 designs websites that explain what you do, and make it easy for people to get in touch.</p>
-<p class="reason">If your current site is hard to follow, or you do not have one yet, that is a good reason to enquire.</p>
-<p class="hero-cta"><a class="enquire" href="#contact">Enquire</a></p>
+<p class="hero-actions">
+<a class="enquire" href="#enquire" data-enquire>Enquire</a>
+<a class="text-link" href="#process">See how it works</a>
+</p>
+<p class="quiet">Tell Lab21 what you need. A few lines is enough to start.</p>
 </div>
+<aside class="specimen-panel" aria-labelledby="hero-specimen-title">
+<p class="specimen-kicker" id="hero-specimen-title">Specimen · Lab21 design system</p>
+<div class="specimen-stage">
+<p class="specimen-aa" aria-hidden="true">Aa</p>
+<ul class="specimen-swatches">
+<li><span class="swatch paper"></span>Paper</li>
+<li><span class="swatch paper-2"></span>Paper 2</li>
+<li><span class="swatch ink"></span>Ink</li>
+<li><span class="swatch gold"></span>Gold</li>
+</ul>
+<div class="specimen-grid" aria-hidden="true">
+<span></span><span></span><span></span><span></span>
+</div>
+</div>
+<p class="specimen-note">A live sample of Lab21 type, colour and layout. This is not a client website.</p>
+</aside>
+</div>
+</div>
+</section>
+
+<section class="statement" aria-labelledby="statement-heading">
+<div class="wrap">
+<h2 id="statement-heading">Most people meet your business <span class="mark mark-ink">online first</span>.</h2>
+<p>Your website is often the first proper look at your business. Lab21 makes that look clear, calm and easy to act on.</p>
 </div>
 </section>
 
@@ -58,70 +90,284 @@
 <ul class="service-list">
 <li>
 <span class="index">01</span>
+<div>
 <h3>New websites</h3>
 <p>A new website with a clear structure, readable pages, and a straightforward way for people to enquire.</p>
+<p class="includes-label">What this includes</p>
+<ul class="includes">
+<li>Page structure</li>
+<li>Wording support</li>
+<li>Mobile layout</li>
+<li>Enquiry path</li>
+</ul>
+<a class="enquire-about" href="#enquire" data-enquire data-service="A new website">Enquire about this</a>
+</div>
 </li>
 <li>
 <span class="index">02</span>
+<div>
 <h3>Ongoing care</h3>
 <p>Help looking after a live website, including updates and small changes, so the pages stay accurate.</p>
+<p class="includes-label">What this includes</p>
+<ul class="includes">
+<li>Text and image updates</li>
+<li>Small changes</li>
+<li>Checks after changes</li>
+</ul>
+<a class="enquire-about" href="#enquire" data-enquire data-service="Ongoing care">Enquire about this</a>
+</div>
 </li>
 <li>
 <span class="index">03</span>
+<div>
 <h3>A consistent look</h3>
 <p>Type, colour and layout chosen so the website feels like the same business on every page.</p>
+<p class="includes-label">What this includes</p>
+<ul class="includes">
+<li>Type choices</li>
+<li>Colour</li>
+<li>Spacing and layout rules</li>
+</ul>
+<a class="enquire-about" href="#enquire" data-enquire data-service="A consistent look">Enquire about this</a>
+</div>
 </li>
 </ul>
 </div>
 </section>
 
-<section class="section" id="process" aria-labelledby="process-heading">
+<section class="section" id="craft" aria-labelledby="craft-heading">
+<div class="wrap">
+<div class="section-head">
+<h2 id="craft-heading">What goes into a Lab21 website.</h2>
+<p>These are specimens from Lab21’s own design system, shown so you can see how the work is put together. They are not client projects.</p>
+</div>
+<div class="craft-grid">
+<article class="specimen-card" aria-labelledby="type-specimen-title">
+<p class="specimen-kicker">Specimen</p>
+<h3 id="type-specimen-title">Type</h3>
+<p class="type-aa" aria-hidden="true">Aa</p>
+<p class="type-sample" id="type-sample">Websites for small businesses.</p>
+<button class="toggle" type="button" id="type-toggle" aria-pressed="false">Show body sample</button>
+</article>
+<article class="specimen-card" aria-labelledby="colour-specimen-title">
+<p class="specimen-kicker">Specimen</p>
+<h3 id="colour-specimen-title">Colour</h3>
+<div class="colour-list">
+<button class="colour-swatch" type="button" aria-pressed="false" data-role="Main background">
+<span class="swatch paper"></span>
+<span>Paper · #f3eee6 · ink 15.61:1</span>
+</button>
+<button class="colour-swatch" type="button" aria-pressed="false" data-role="Alternate background">
+<span class="swatch paper-2"></span>
+<span>Paper 2 · #eae3d8 · ink 14.14:1</span>
+</button>
+<button class="colour-swatch" type="button" aria-pressed="false" data-role="Text and ink bands">
+<span class="swatch ink"></span>
+<span>Ink · #12171c · paper 15.61:1</span>
+</button>
+<button class="colour-swatch" type="button" aria-pressed="false" data-role="Marker highlight">
+<span class="swatch gold"></span>
+<span>Gold · #e8c07a · ink 10.52:1</span>
+</button>
+</div>
+<p class="colour-role" id="colour-role">Choose a swatch to see its role.</p>
+</article>
+<article class="specimen-card" aria-labelledby="layout-specimen-title">
+<p class="specimen-kicker">Specimen</p>
+<h3 id="layout-specimen-title">Layout</h3>
+<div class="layout-demo" id="layout-demo" data-mode="desktop" aria-hidden="true">
+<span class="block wide"></span>
+<span class="block"></span>
+<span class="block"></span>
+<span class="block tall"></span>
+</div>
+<div class="toggle-row">
+<button class="toggle" type="button" data-layout="desktop" aria-pressed="true">Desktop</button>
+<button class="toggle" type="button" data-layout="mobile" aria-pressed="false">Mobile</button>
+</div>
+</article>
+<article class="specimen-card" aria-labelledby="interaction-specimen-title">
+<p class="specimen-kicker">Specimen</p>
+<h3 id="interaction-specimen-title">Button states</h3>
+<p>This is a labelled demo of enquiry button states. It does not send a form.</p>
+<ul class="state-list" id="state-list">
+<li data-state="rest"><span>Rest</span><span class="state-pill">Enquire</span></li>
+<li data-state="hover"><span>Hover</span><span class="state-pill is-hover">Enquire</span></li>
+<li data-state="focus"><span>Focus</span><span class="state-pill is-focus">Enquire</span></li>
+<li data-state="sending"><span>Sending</span><span class="state-pill is-sending">Sending…</span></li>
+<li data-state="sent"><span>Sent</span><span class="state-pill is-sent">Sent</span></li>
+</ul>
+<div class="toggle-row">
+<button class="toggle" type="button" data-demo-state="hover" aria-pressed="false">Show hover</button>
+<button class="toggle" type="button" data-demo-state="sending" aria-pressed="false">Show sending</button>
+</div>
+</article>
+</div>
+</div>
+<div class="marquee" aria-hidden="true">
+<div class="marquee-track">
+<span>Structure · Type · Colour · Spacing · Mobile · Enquiry · Care · </span>
+<span>Structure · Type · Colour · Spacing · Mobile · Enquiry · Care · </span>
+</div>
+</div>
+</section>
+
+<section class="section section-alt" id="process" aria-labelledby="process-heading">
 <div class="wrap">
 <div class="section-head">
 <h2 id="process-heading">Process</h2>
 <p>The work stays simple, and Lab21 stays close to it.</p>
 </div>
+<div class="process-layout">
+<ol class="process-nums" aria-hidden="true">
+<li class="is-active">01</li>
+<li>02</li>
+<li>03</li>
+</ol>
 <ol class="process-list">
 <li>
+<p class="step-num">01</p>
 <h3>Understand the business</h3>
 <p>We start with what you offer, who it is for, and what the website needs to make clear.</p>
 </li>
 <li>
+<p class="step-num">02</p>
 <h3>Design the website</h3>
 <p>Lab21 shapes the pages, wording and layout so the site is simple to read and easy to act on.</p>
 </li>
 <li>
+<p class="step-num">03</p>
 <h3>Stay with it after launch</h3>
 <p>Once the site is live, Lab21 can keep it current as the business changes.</p>
 </li>
 </ol>
 </div>
+</div>
 </section>
 
-<section class="section section-ink" id="contact" aria-labelledby="contact-heading">
+<section class="section" id="who" aria-labelledby="who-heading">
+<div class="wrap narrow">
+<div class="section-head">
+<h2 id="who-heading">Who runs Lab21</h2>
+</div>
+<p class="lead">Lab21 is run by Abhishek Joseph. You deal with the person who designs and builds your website.</p>
+</div>
+</section>
+
+<section class="section section-alt" id="questions" aria-labelledby="questions-heading">
 <div class="wrap">
 <div class="section-head">
-<h2 id="contact-heading">Contact</h2>
-<p>Email Lab21 to enquire.</p>
+<h2 id="questions-heading">Questions</h2>
 </div>
-<div class="contact-panel">
-<p class="contact-label">Contact address</p>
-<p class="contact-email"><a href="mailto:contact@lab21.com.au">contact@lab21.com.au</a></p>
+<div class="faq">
+<details open>
+<summary>What do I need to send to start?</summary>
+<p>Whatever you have: a few notes about your business, your current website if there is one, and anything you want the new site to say.</p>
+</details>
+<details>
+<summary>Can Lab21 help with the wording?</summary>
+<p>Yes. Lab21 can shape the wording from what you tell us about your business.</p>
+</details>
+<details>
+<summary>Will the website work on phones?</summary>
+<p>Yes. Every Lab21 website is designed to work from small phones up to large screens.</p>
+</details>
+<details>
+<summary>Can Lab21 look after the site after launch?</summary>
+<p>Yes. Ongoing care covers updates and small changes.</p>
+</details>
+<details>
+<summary>How do I enquire?</summary>
+<p>Use the Enquire button to open the enquiry form. You can also <a href="https://x.com/bstretweetz">Follow on X</a>.</p>
+</details>
+</div>
+</div>
+</section>
+
+<section class="section section-ink" id="enquire" aria-labelledby="enquire-heading">
+<div class="wrap enquire-close">
+<div class="section-head">
+<h2 id="enquire-heading">Tell Lab21 about your website.</h2>
+<p>Answer a few short questions. A few lines is enough to start.</p>
+</div>
+<div id="enquiry-home">
+<!-- Enquiry endpoint: change this URL in the form action and data-endpoint after the Worker is deployed. -->
+<form id="enquiry-form" class="enquiry-form" action="https://lab21-enquiry.abhishek-joseph.workers.dev/" data-endpoint="https://lab21-enquiry.abhishek-joseph.workers.dev/" method="post" novalidate>
+<p class="form-summary" id="form-summary" hidden></p>
+<div class="field">
+<label for="enquiry-name">Your name (required)</label>
+<input id="enquiry-name" name="name" type="text" autocomplete="name" maxlength="100" required>
+<p class="field-error" id="error-name" hidden></p>
+</div>
+<div class="field">
+<label for="enquiry-email">Email (required)</label>
+<input id="enquiry-email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="200" required>
+<p class="field-error" id="error-email" hidden></p>
+</div>
+<div class="field">
+<label for="enquiry-business">Business name</label>
+<input id="enquiry-business" name="business" type="text" autocomplete="organization" maxlength="120">
+<p class="field-error" id="error-business" hidden></p>
+</div>
+<div class="field">
+<label for="enquiry-website">Current website</label>
+<input id="enquiry-website" name="website" type="text" autocomplete="url" inputmode="url" maxlength="200" placeholder="If you have one">
+<p class="field-error" id="error-website" hidden></p>
+</div>
+<fieldset class="field chips">
+<legend>What do you need? (required)</legend>
+<label class="chip"><input type="radio" name="service" value="A new website" required> A new website</label>
+<label class="chip"><input type="radio" name="service" value="Ongoing care"> Ongoing care</label>
+<label class="chip"><input type="radio" name="service" value="A consistent look"> A consistent look</label>
+<label class="chip"><input type="radio" name="service" value="Not sure yet"> Not sure yet</label>
+<p class="field-error" id="error-service" hidden></p>
+</fieldset>
+<div class="field">
+<label for="enquiry-message">Tell us about it (required)</label>
+<textarea id="enquiry-message" name="message" rows="5" minlength="10" maxlength="3000" required placeholder="A few lines is enough to start."></textarea>
+<p class="field-error" id="error-message" hidden></p>
+</div>
+<div class="hp" aria-hidden="true">
+<label for="enquiry-confirm">Leave this field empty</label>
+<input id="enquiry-confirm" name="company_website_confirm" type="text" tabindex="-1" autocomplete="off">
+</div>
+<input type="hidden" name="started_at" id="enquiry-started" value="">
+<input type="hidden" name="page" id="enquiry-page" value="https://lab21.com.au/#enquire">
+<p class="form-alert" id="form-alert" hidden></p>
+<button class="enquire send" type="submit">Send enquiry</button>
+<p class="privacy-line">Lab21 uses these details only to reply to your enquiry. <a href="/privacy/">Privacy</a></p>
+</form>
+<div class="enquiry-success" id="enquiry-success" hidden tabindex="-1" role="status">
+<h3>Thank you. Your enquiry has been sent.</h3>
+<p>Lab21 will reply by email.</p>
+</div>
+</div>
 <p class="contact-secondary"><a href="https://x.com/bstretweetz">Follow on X</a></p>
-</div>
 </div>
 </section>
 </main>
+<dialog class="enquiry-dialog" id="enquiry-dialog" aria-labelledby="dialog-heading">
+<div class="dialog-bar">
+<h2 id="dialog-heading">Tell Lab21 about your website.</h2>
+<button class="dialog-close" type="button">Close</button>
+</div>
+<div id="enquiry-dialog-slot"></div>
+</dialog>
 <footer class="site-footer">
 <div class="wrap">
+<p class="footer-brand">Lab21</p>
 <span>© 2026 Lab21 · Abhishek Joseph</span>
 <span class="footer-links">
 <a href="/#services">Services</a>
+<a href="/#craft">Craft</a>
 <a href="/#process">Process</a>
-<a href="/#contact">Contact</a>
+<a href="/#questions">Questions</a>
+<a href="/#enquire">Contact</a>
+<a href="/privacy/">Privacy</a>
 <a href="https://x.com/bstretweetz">Follow on X</a>
 </span>
 </div>
 </footer>
+<script src="/assets/site.js" defer></script>
 </body>
 </html>
