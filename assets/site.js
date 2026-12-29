@@ -1,4 +1,5 @@
 (function () {
+  document.documentElement.classList.add("js");
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var form = document.getElementById("enquiry-form");
   var home = document.getElementById("enquiry-home");
@@ -17,17 +18,39 @@
     return (form && (form.getAttribute("data-endpoint") || form.getAttribute("action"))) || "";
   }
 
+  function isVisible(el) {
+    if (!el) return false;
+    var style = window.getComputedStyle(el);
+    if (style.display === "none" || style.visibility === "hidden") return false;
+    return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length);
+  }
+
+  function visibleEnquire(preferred) {
+    if (preferred && isVisible(preferred)) return preferred;
+    var nodes = document.querySelectorAll("[data-enquire]");
+    for (var i = 0; i < nodes.length; i += 1) {
+      if (isVisible(nodes[i])) return nodes[i];
+    }
+    return preferred || nodes[0] || null;
+  }
+
   function setMenu(open) {
     var nav = document.getElementById("site-nav");
     var toggle = document.querySelector(".menu-toggle");
     if (!nav || !toggle) return;
     nav.classList.toggle("is-open", open);
     toggle.setAttribute("aria-expanded", open ? "true" : "false");
+    toggle.textContent = open ? "Close" : "Menu";
   }
 
   function moveForm(target) {
     if (form && target && form.parentNode !== target) target.appendChild(form);
     if (success && target && success.parentNode !== target) target.appendChild(success);
+  }
+
+  function focusName() {
+    var name = document.getElementById("enquiry-name");
+    if (name) name.focus();
   }
 
   function openDialog(opener, service) {
@@ -40,8 +63,7 @@
     }
     if (typeof dialog.showModal === "function") dialog.showModal();
     else dialog.setAttribute("open", "");
-    var first = form.querySelector("input, textarea, button");
-    if (first) first.focus();
+    focusName();
     if (history.replaceState) history.replaceState(null, "", "#enquire");
   }
 
@@ -49,7 +71,8 @@
     if (!dialog) return;
     if (dialog.open) dialog.close();
     moveForm(home);
-    if (lastOpener && typeof lastOpener.focus === "function") lastOpener.focus();
+    var target = visibleEnquire(lastOpener);
+    if (target && typeof target.focus === "function") target.focus();
   }
 
   document.querySelectorAll("[data-enquire]").forEach(function (el) {
@@ -69,6 +92,13 @@
     });
   }
 
+  document.addEventListener("keydown", function (event) {
+    if (event.key !== "Escape") return;
+    if (!menuToggle || menuToggle.getAttribute("aria-expanded") !== "true") return;
+    setMenu(false);
+    menuToggle.focus();
+  });
+
   document.querySelectorAll("#site-nav a").forEach(function (link) {
     link.addEventListener("click", function () { setMenu(false); });
   });
@@ -78,30 +108,23 @@
   if (dialog) {
     dialog.addEventListener("close", function () {
       moveForm(home);
-      if (lastOpener && typeof lastOpener.focus === "function") lastOpener.focus();
+      var target = visibleEnquire(lastOpener);
+      if (target && typeof target.focus === "function") target.focus();
     });
     dialog.addEventListener("click", function (event) {
       if (event.target === dialog) closeDialog();
     });
   }
 
-  if (window.location.hash === "#enquire") {
-    openDialog(document.querySelector("[data-enquire]"));
+  function openEnquireFromHash() {
+    if (window.location.hash !== "#enquire") return;
+    openDialog(visibleEnquire(document.querySelector("[data-enquire]")));
+    focusName();
   }
 
-  var typeToggle = document.getElementById("type-toggle");
-  var typeSample = document.getElementById("type-sample");
-  if (typeToggle && typeSample) {
-    typeToggle.addEventListener("click", function () {
-      var pressed = typeToggle.getAttribute("aria-pressed") === "true";
-      typeToggle.setAttribute("aria-pressed", pressed ? "false" : "true");
-      typeToggle.textContent = pressed ? "Show body sample" : "Show heading sample";
-      typeSample.textContent = pressed
-        ? "Websites for small businesses."
-        : "Lab21 designs websites that explain what you do.";
-      typeSample.style.fontFamily = pressed ? "var(--serif)" : "var(--sans)";
-    });
-  }
+  if (document.readyState === "complete") openEnquireFromHash();
+  else window.addEventListener("load", openEnquireFromHash);
+  window.addEventListener("hashchange", openEnquireFromHash);
 
   document.querySelectorAll(".colour-swatch").forEach(function (btn) {
     btn.addEventListener("click", function () {
@@ -124,47 +147,40 @@
     });
   });
 
+  var stateSample = document.getElementById("state-sample");
+  var stateLabel = document.getElementById("state-label");
+  var stateCopy = {
+    rest: "Enquire",
+    hover: "Enquire",
+    focus: "Enquire",
+    sending: "Sending…",
+    sent: "Sent"
+  };
   document.querySelectorAll("[data-demo-state]").forEach(function (btn) {
     btn.addEventListener("click", function () {
       var state = btn.getAttribute("data-demo-state");
-      var pressed = btn.getAttribute("aria-pressed") === "true";
       document.querySelectorAll("[data-demo-state]").forEach(function (other) {
-        other.setAttribute("aria-pressed", "false");
+        other.setAttribute("aria-pressed", other === btn ? "true" : "false");
       });
-      document.querySelectorAll("#state-list li").forEach(function (item) {
-        item.classList.remove("is-shown");
-      });
-      if (!pressed) {
-        btn.setAttribute("aria-pressed", "true");
-        var row = document.querySelector('#state-list li[data-state="' + state + '"]');
-        if (row) row.classList.add("is-shown");
-      }
+      if (!stateSample) return;
+      stateSample.className = "enquire state-sample" + (state === "rest" ? "" : " is-" + state);
+      stateSample.textContent = stateCopy[state] || "Enquire";
+      if (stateLabel) stateLabel.textContent = btn.textContent;
     });
   });
 
-  var steps = document.querySelectorAll(".process-list li");
-  var nums = document.querySelectorAll(".process-nums li");
-  if (steps.length && nums.length && "IntersectionObserver" in window) {
-    var observer = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (!entry.isIntersecting) return;
-        var index = Array.prototype.indexOf.call(steps, entry.target);
-        nums.forEach(function (num, i) {
-          num.classList.toggle("is-active", i === index);
-        });
+  var marquee = document.querySelector(".marquee");
+  var pauseBtn = document.querySelector(".marquee-pause");
+  if (pauseBtn && marquee) {
+    if (reduceMotion) {
+      pauseBtn.hidden = true;
+    } else {
+      pauseBtn.addEventListener("click", function () {
+        var paused = pauseBtn.getAttribute("aria-pressed") !== "true";
+        pauseBtn.setAttribute("aria-pressed", paused ? "true" : "false");
+        pauseBtn.textContent = paused ? "Play" : "Pause";
+        marquee.classList.toggle("is-paused", paused);
       });
-    }, { rootMargin: "-35% 0px -45% 0px", threshold: 0.2 });
-    steps.forEach(function (step) { observer.observe(step); });
-  }
-
-  if (!reduceMotion) {
-    var progress = document.querySelector(".scroll-progress");
-    if (progress) {
-      window.addEventListener("scroll", function () {
-        var max = document.documentElement.scrollHeight - window.innerHeight;
-        var ratio = max > 0 ? window.scrollY / max : 0;
-        progress.style.transform = "scaleX(" + Math.min(1, Math.max(0, ratio)) + ")";
-      }, { passive: true });
     }
   }
 
@@ -176,9 +192,13 @@
       error.textContent = message || "";
     }
     if (input) {
-      if (message) input.setAttribute("aria-invalid", "true");
-      else input.removeAttribute("aria-invalid");
-      if (message) input.setAttribute("aria-describedby", "error-" + name);
+      if (message) {
+        input.setAttribute("aria-invalid", "true");
+        input.setAttribute("aria-describedby", "error-" + name);
+      } else {
+        input.removeAttribute("aria-invalid");
+        input.removeAttribute("aria-describedby");
+      }
     }
   }
 

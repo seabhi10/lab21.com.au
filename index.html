@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; connect-src 'self' https://lab21-enquiry.abhishek-joseph.workers.dev; form-action 'self' https://lab21-enquiry.abhishek-joseph.workers.dev; base-uri 'self'; frame-ancestors 'none'">
 <title>Lab21 — websites for small businesses</title>
 <meta name="description" content="Lab21 designs websites for small businesses in Australia. Clear pages, a steady look, and a simple way for people to enquire.">
 <link rel="canonical" href="https://lab21.com.au/">
@@ -20,7 +21,6 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/style.css">
-<script>document.documentElement.classList.add("js");</script>
 </head>
 <body class="studio">
 <a class="skip" href="#content">Skip to content</a>
@@ -38,7 +38,6 @@
 <a class="enquire nav-enquire" href="/#enquire" data-enquire>Enquire</a>
 </nav>
 </div>
-<div class="scroll-progress" aria-hidden="true"></div>
 </header>
 <main id="content">
 <section class="hero" id="top" aria-labelledby="hero-heading">
@@ -55,20 +54,15 @@
 <p class="quiet">Tell Lab21 what you need. A few lines is enough to start.</p>
 </div>
 <aside class="specimen-panel" aria-labelledby="hero-specimen-title">
-<p class="specimen-kicker" id="hero-specimen-title">Specimen · Lab21 design system</p>
-<div class="specimen-stage">
-<p class="specimen-aa" aria-hidden="true">Aa</p>
-<ul class="specimen-swatches">
-<li><span class="swatch paper"></span>Paper</li>
-<li><span class="swatch paper-2"></span>Paper 2</li>
-<li><span class="swatch ink"></span>Ink</li>
-<li><span class="swatch gold"></span>Gold</li>
-</ul>
-<div class="specimen-grid" aria-hidden="true">
-<span></span><span></span><span></span><span></span>
+<p class="specimen-kicker" id="hero-specimen-title">Lab21’s own page</p>
+<div class="mini-site" aria-hidden="true">
+<div class="mini-bar"><span class="mini-brand">Lab21</span><span class="mini-enquire">Enquire</span></div>
+<p class="mini-kicker">Website design studio</p>
+<p class="mini-title">Websites for <span>small</span> businesses.</p>
+<p class="mini-copy">Clear pages, and a simple way to enquire.</p>
+<div class="mini-swatches"><span class="paper"></span><span class="paper-2"></span><span class="ink"></span><span class="gold"></span></div>
 </div>
-</div>
-<p class="specimen-note">A live sample of Lab21 type, colour and layout. This is not a client website.</p>
+<p class="specimen-note">This is a sample of Lab21’s own design, not client work.</p>
 </aside>
 </div>
 </div>
@@ -76,7 +70,7 @@
 
 <section class="statement" aria-labelledby="statement-heading">
 <div class="wrap">
-<h2 id="statement-heading">Most people meet your business <span class="mark mark-ink">online first</span>.</h2>
+<h2 id="statement-heading">Most people meet your business <span class="mark mark-ink">online first.</span></h2>
 <p>Your website is often the first proper look at your business. Lab21 makes that look clear, calm and easy to act on.</p>
 </div>
 </section>
@@ -139,47 +133,61 @@
 <div class="wrap">
 <div class="section-head">
 <h2 id="craft-heading">What goes into a Lab21 website.</h2>
-<p>These are specimens from Lab21’s own design system, shown so you can see how the work is put together. They are not client projects.</p>
+<p>This is a sample of Lab21’s own design, not client work.</p>
 </div>
 <div class="craft-grid">
 <article class="specimen-card" aria-labelledby="type-specimen-title">
 <p class="specimen-kicker">Specimen</p>
 <h3 id="type-specimen-title">Type</h3>
 <p class="type-aa" aria-hidden="true">Aa</p>
-<p class="type-sample" id="type-sample">Websites for small businesses.</p>
-<button class="toggle" type="button" id="type-toggle" aria-pressed="false">Show body sample</button>
+<p class="type-family">Fraunces · headings</p>
+<p class="type-display">Websites for small businesses.</p>
+<p class="type-family">Outfit · body</p>
+<p class="type-body">Lab21 designs websites that explain what you do, and make it easy for people to get in touch.</p>
+<ol class="type-scale">
+<li><span>Display</span><span class="scale-display">Aa</span></li>
+<li><span>Heading</span><span class="scale-heading">Aa</span></li>
+<li><span>Body</span><span class="scale-body">Aa</span></li>
+</ol>
 </article>
 <article class="specimen-card" aria-labelledby="colour-specimen-title">
 <p class="specimen-kicker">Specimen</p>
 <h3 id="colour-specimen-title">Colour</h3>
 <div class="colour-list">
 <button class="colour-swatch" type="button" aria-pressed="false" data-role="Main background">
-<span class="swatch paper"></span>
-<span>Paper · #f3eee6 · ink 15.61:1</span>
+<span class="swatch-lg paper"></span>
+<span class="swatch-copy"><strong>Paper</strong> · #f3eee6 · ink 15.61:1</span>
+<span class="swatch-check" aria-hidden="true"></span>
 </button>
 <button class="colour-swatch" type="button" aria-pressed="false" data-role="Alternate background">
-<span class="swatch paper-2"></span>
-<span>Paper 2 · #eae3d8 · ink 14.14:1</span>
+<span class="swatch-lg paper-2"></span>
+<span class="swatch-copy"><strong>Paper 2</strong> · #eae3d8 · ink 14.14:1</span>
+<span class="swatch-check" aria-hidden="true"></span>
 </button>
 <button class="colour-swatch" type="button" aria-pressed="false" data-role="Text and ink bands">
-<span class="swatch ink"></span>
-<span>Ink · #12171c · paper 15.61:1</span>
+<span class="swatch-lg ink"></span>
+<span class="swatch-copy"><strong>Ink</strong> · #12171c · paper 15.61:1</span>
+<span class="swatch-check" aria-hidden="true"></span>
 </button>
 <button class="colour-swatch" type="button" aria-pressed="false" data-role="Marker highlight">
-<span class="swatch gold"></span>
-<span>Gold · #e8c07a · ink 10.52:1</span>
+<span class="swatch-lg gold"></span>
+<span class="swatch-copy"><strong>Gold</strong> · #e8c07a · ink 10.52:1</span>
+<span class="swatch-check" aria-hidden="true"></span>
 </button>
 </div>
 <p class="colour-role" id="colour-role">Choose a swatch to see its role.</p>
 </article>
 <article class="specimen-card" aria-labelledby="layout-specimen-title">
-<p class="specimen-kicker">Specimen</p>
+<p class="specimen-kicker">Lab21’s own page</p>
 <h3 id="layout-specimen-title">Layout</h3>
-<div class="layout-demo" id="layout-demo" data-mode="desktop" aria-hidden="true">
-<span class="block wide"></span>
-<span class="block"></span>
-<span class="block"></span>
-<span class="block tall"></span>
+<div class="mini-site layout-demo" id="layout-demo" data-mode="desktop" aria-hidden="true">
+<div class="mini-bar"><span class="mini-brand">Lab21</span><span class="mini-enquire">Enquire</span></div>
+<div class="mini-hero">
+<p class="mini-kicker">Website design studio</p>
+<p class="mini-title">Websites for <span>small</span> businesses.</p>
+<p class="mini-copy">Clear pages, and a simple way to enquire.</p>
+</div>
+<div class="mini-cards"><span>Services</span><span>Process</span></div>
 </div>
 <div class="toggle-row">
 <button class="toggle" type="button" data-layout="desktop" aria-pressed="true">Desktop</button>
@@ -189,25 +197,24 @@
 <article class="specimen-card" aria-labelledby="interaction-specimen-title">
 <p class="specimen-kicker">Specimen</p>
 <h3 id="interaction-specimen-title">Button states</h3>
-<p>This is a labelled demo of enquiry button states. It does not send a form.</p>
-<ul class="state-list" id="state-list">
-<li data-state="rest"><span>Rest</span><span class="state-pill">Enquire</span></li>
-<li data-state="hover"><span>Hover</span><span class="state-pill is-hover">Enquire</span></li>
-<li data-state="focus"><span>Focus</span><span class="state-pill is-focus">Enquire</span></li>
-<li data-state="sending"><span>Sending</span><span class="state-pill is-sending">Sending…</span></li>
-<li data-state="sent"><span>Sent</span><span class="state-pill is-sent">Sent</span></li>
-</ul>
+<p>One sample Enquire button. The toggles change its state. This does not send a form.</p>
+<p class="state-stage"><span class="enquire state-sample" id="state-sample">Enquire</span></p>
+<p class="state-label" id="state-label">Rest</p>
 <div class="toggle-row">
-<button class="toggle" type="button" data-demo-state="hover" aria-pressed="false">Show hover</button>
-<button class="toggle" type="button" data-demo-state="sending" aria-pressed="false">Show sending</button>
+<button class="toggle" type="button" data-demo-state="rest" aria-pressed="true">Rest</button>
+<button class="toggle" type="button" data-demo-state="hover" aria-pressed="false">Hover</button>
+<button class="toggle" type="button" data-demo-state="focus" aria-pressed="false">Focus</button>
+<button class="toggle" type="button" data-demo-state="sending" aria-pressed="false">Sending</button>
+<button class="toggle" type="button" data-demo-state="sent" aria-pressed="false">Sent</button>
 </div>
 </article>
 </div>
 </div>
-<div class="marquee" aria-hidden="true">
+<div class="marquee">
+<button class="marquee-pause" type="button" aria-pressed="false">Pause</button>
 <div class="marquee-track">
 <span>Structure · Type · Colour · Spacing · Mobile · Enquiry · Care · </span>
-<span>Structure · Type · Colour · Spacing · Mobile · Enquiry · Care · </span>
+<span aria-hidden="true">Structure · Type · Colour · Spacing · Mobile · Enquiry · Care · </span>
 </div>
 </div>
 </section>
@@ -218,39 +225,36 @@
 <h2 id="process-heading">Process</h2>
 <p>The work stays simple, and Lab21 stays close to it.</p>
 </div>
-<div class="process-layout">
-<ol class="process-nums" aria-hidden="true">
-<li class="is-active">01</li>
-<li>02</li>
-<li>03</li>
-</ol>
 <ol class="process-list">
 <li>
 <p class="step-num">01</p>
+<div>
 <h3>Understand the business</h3>
 <p>We start with what you offer, who it is for, and what the website needs to make clear.</p>
+</div>
 </li>
 <li>
 <p class="step-num">02</p>
+<div>
 <h3>Design the website</h3>
 <p>Lab21 shapes the pages, wording and layout so the site is simple to read and easy to act on.</p>
+</div>
 </li>
 <li>
 <p class="step-num">03</p>
+<div>
 <h3>Stay with it after launch</h3>
 <p>Once the site is live, Lab21 can keep it current as the business changes.</p>
+</div>
 </li>
 </ol>
-</div>
 </div>
 </section>
 
 <section class="section" id="who" aria-labelledby="who-heading">
-<div class="wrap narrow">
-<div class="section-head">
+<div class="wrap who-grid">
 <h2 id="who-heading">Who runs Lab21</h2>
-</div>
-<p class="lead">Lab21 is run by Abhishek Joseph. You deal with the person who designs and builds your website.</p>
+<p class="who-line">Lab21 is run by Abhishek Joseph. You deal with the person who designs and builds your website.</p>
 </div>
 </section>
 
@@ -261,23 +265,23 @@
 </div>
 <div class="faq">
 <details open>
-<summary>What do I need to send to start?</summary>
+<summary><span>What do I need to send to start?</span></summary>
 <p>Whatever you have: a few notes about your business, your current website if there is one, and anything you want the new site to say.</p>
 </details>
 <details>
-<summary>Can Lab21 help with the wording?</summary>
+<summary><span>Can Lab21 help with the wording?</span></summary>
 <p>Yes. Lab21 can shape the wording from what you tell us about your business.</p>
 </details>
 <details>
-<summary>Will the website work on phones?</summary>
+<summary><span>Will the website work on phones?</span></summary>
 <p>Yes. Every Lab21 website is designed to work from small phones up to large screens.</p>
 </details>
 <details>
-<summary>Can Lab21 look after the site after launch?</summary>
+<summary><span>Can Lab21 look after the site after launch?</span></summary>
 <p>Yes. Ongoing care covers updates and small changes.</p>
 </details>
 <details>
-<summary>How do I enquire?</summary>
+<summary><span>How do I enquire?</span></summary>
 <p>Use the Enquire button to open the enquiry form. You can also <a href="https://x.com/bstretweetz">Follow on X</a>.</p>
 </details>
 </div>
@@ -286,6 +290,7 @@
 
 <section class="section section-ink" id="enquire" aria-labelledby="enquire-heading">
 <div class="wrap enquire-close">
+<div class="enquire-layout">
 <div class="section-head">
 <h2 id="enquire-heading">Tell Lab21 about your website.</h2>
 <p>Answer a few short questions. A few lines is enough to start.</p>
@@ -340,6 +345,7 @@
 <div class="enquiry-success" id="enquiry-success" hidden tabindex="-1" role="status">
 <h3>Thank you. Your enquiry has been sent.</h3>
 <p>Lab21 will reply by email.</p>
+</div>
 </div>
 </div>
 <p class="contact-secondary"><a href="https://x.com/bstretweetz">Follow on X</a></p>

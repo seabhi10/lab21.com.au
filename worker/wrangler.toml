@@ -11,12 +11,16 @@ enabled = true
 # Secrets, set after deploy and never stored here:
 #   wrangler secret put RESEND_API_KEY
 #   wrangler secret put TO_EMAIL
-#
-# Optional Cloudflare rate-limit binding. Without it, the Worker uses
-# a per-isolate in-memory limit of 5 requests per IP every 10 minutes.
-# [[ratelimits]]
-# name = "ENQUIRY_RATE_LIMIT"
-# namespace_id = "1001"
-#   [ratelimits.simple]
-#   limit = 5
-#   period = 60
+
+# Replace the placeholder IDs before deploy. See worker/README.md.
+[[ratelimits]]
+name = "ENQUIRY_RATE_LIMIT"
+namespace_id = "1001"
+
+  [ratelimits.simple]
+  limit = 5
+  period = 60
+
+[[kv_namespaces]]
+binding = "ENQUIRY_DAILY"
+id = "REPLACE_WITH_KV_NAMESPACE_ID"
