@@ -1,6 +1,6 @@
 # Lab21 enquiry Worker
 
-This Worker receives the Lab21 homepage enquiry form and emails it through Resend. It is separate from the static site. The Worker from this redesign is already deployed on Abhishek's Cloudflare account as `lab21-enquiry`. Do not deploy it again from this pull request.
+This Worker receives the Lab21 homepage enquiry form and emails it through Resend. It is separate from the static site. Deploy this Worker before publishing the site that sends a phone number.
 
 ## Endpoint
 
@@ -10,7 +10,7 @@ The Worker is deployed at `https://lab21-enquiry.abhishek-joseph.workers.dev/`. 
 
 1. The `ENQUIRY_DAILY` KV namespace ID in `worker/wrangler.toml` is `1ef9b6a392734d5ea8267491733a47ee`.
 2. Keep `[[ratelimits]]` `namespace_id = "1001"`. The binding name stays `ENQUIRY_RATE_LIMIT`. It allows 5 requests per 60 seconds, keyed in the Worker on `CF-Connecting-IP`.
-3. Do not run `npx wrangler deploy` from this pull request. The Worker is already deployed.
+3. Deploys of `lab21-enquiry` must preserve the existing bindings and secrets. Do not replace `ENQUIRY_DAILY`, `ENQUIRY_RATE_LIMIT`, `RESEND_API_KEY` or `TO_EMAIL` with placeholders.
 4. Secrets are set on the deployed Worker and must never be committed:
    - `npx wrangler secret put RESEND_API_KEY`
    - `npx wrangler secret put TO_EMAIL` — Abhishek's Gmail
@@ -25,6 +25,7 @@ The Worker is deployed at `https://lab21-enquiry.abhishek-joseph.workers.dev/`. 
 - Form-encoded posts return a plain HTML page with a link back to lab21.com.au.
 - Required fields: name, email, service, message. Phone is required unless the service is `Privacy request`. Business name and website are optional. Website must be empty or an `http://` or `https://` URL. There is no budget field.
 - Phone, when present, must be a string of at most 30 characters, using only digits, spaces, non-breaking spaces, `+`, `(`, `)`, `-` and `.`, with `+` only at the start, and 8 to 15 digits. Empty phone returns "Enter your phone number." An invalid phone returns "Enter a phone number Lab21 can call." A privacy request may omit the phone; the email then shows `—`.
+- The updated Worker is deployed before the site. Until `LEGACY_FORM_UNTIL` (`2027-01-12T00:00:00+11:00`), a request with neither `phone` nor `form_version` is treated as the older form: only the empty-phone error is skipped, and the email shows `Phone: Not provided (older form)`. An empty phone, or `form_version` without a phone, is still rejected unless the service is `Privacy request`. After the cutoff, a missing phone is rejected unless the service is `Privacy request`. If release slips near 12 January 2027, move the cutoff.
 - Email must be one plain address. Commas, semicolons, angle brackets, quotes, spaces and control characters are rejected.
 - A filled honeypot returns a fake success and does not send.
 - The start-timestamp check is a weak signal only. A timestamp under 3 seconds old is rejected. A missing timestamp is allowed so the form still works without JavaScript.

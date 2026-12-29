@@ -17,6 +17,7 @@ const SERVICES = new Set([
 ]);
 
 const MIN_FILL_MS = 3000;
+export const LEGACY_FORM_UNTIL = Date.parse("2027-01-12T00:00:00+11:00");
 const RATE_LIMIT = 5;
 const RATE_WINDOW_MS = 60 * 1000;
 const DAILY_CAP = 50;
@@ -78,7 +79,7 @@ function asString(value) {
   return typeof value === "string" ? value : null;
 }
 
-export function validateEnquiry(input) {
+export function validateEnquiry(input, now = Date.now()) {
   const errors = {};
   if (!input || typeof input !== "object" || Array.isArray(input)) {
     return {
@@ -89,7 +90,7 @@ export function validateEnquiry(input) {
     };
   }
 
-  const fields = ["name", "email", "phone", "business", "website", "service", "message", "company_website_confirm", "page"];
+  const fields = ["name", "email", "phone", "form_version", "business", "website", "service", "message", "company_website_confirm", "page"];
   for (const field of fields) {
     if (input[field] != null && typeof input[field] !== "string") {
       errors[field] = "Use plain text for this field.";
@@ -119,8 +120,12 @@ export function validateEnquiry(input) {
     else if (!isValidEmail(email)) errors.email = "Enter an email address Lab21 can reply to.";
   }
 
+  const phoneAbsent = input.phone == null;
+  const formVersionAbsent = input.form_version == null;
+  const legacyForm = phoneAbsent && formVersionAbsent && now < LEGACY_FORM_UNTIL;
+
   if (!errors.phone) {
-    const phoneOptional = service === "Privacy request";
+    const phoneOptional = service === "Privacy request" || legacyForm;
     if (!phone) {
       if (!phoneOptional) errors.phone = "Enter your phone number.";
     } else if (!isValidPhone(asString(input.phone) || "")) {
@@ -148,8 +153,8 @@ export function validateEnquiry(input) {
   return {
     errors,
     honeypotFilled: honeypot.length > 0,
-    tooFast: Number.isFinite(startedAt) && Date.now() - startedAt < MIN_FILL_MS,
-    data: { name, email, phone, business, website, service, message },
+    tooFast: Number.isFinite(startedAt) && now - startedAt < MIN_FILL_MS,
+    data: { name, email, phone, business, website, service, message, legacyForm },
   };
 }
 
@@ -322,7 +327,7 @@ async function sendEmail(env, data) {
   const rows = [
     ["Name", data.name],
     ["Reply-to (unverified, supplied by the visitor)", replyTo],
-    ["Phone", data.phone || "—"],
+    ["Phone", data.phone || (data.legacyForm ? "Not provided (older form)" : "—")],
     ["Business", data.business || "—"],
     ["Website", data.website || "—"],
     ["Need", data.service],
@@ -385,7 +390,7 @@ async function handleRequestInner(request, env) {
   }
 
   const html = wantsHtml(request, parsed.contentType);
-  const checked = validateEnquiry(parsed.data || {});
+  const checked = validateEnquiry(parsed.data || {}, Date.now());
 
   if (checked.honeypotFilled) {
     countDrop("honeypot");
