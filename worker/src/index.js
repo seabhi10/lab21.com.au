@@ -13,6 +13,7 @@ const SERVICES = new Set([
   "Ongoing care",
   "A consistent look",
   "Not sure yet",
+  "Privacy request",
 ]);
 
 const MIN_FILL_MS = 3000;
@@ -54,6 +55,15 @@ export function isValidEmail(value) {
   return /^[A-Za-z0-9.!#$%&'*+/=?^_{|}~-]+@[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?(?:\.[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?)+$/.test(value);
 }
 
+export function isValidPhone(value) {
+  if (typeof value !== "string") return false;
+  const phone = value.trim();
+  if (!phone || phone.length > 30) return false;
+  if (!/^\+?[0-9 ().\-\u00A0]+$/.test(phone)) return false;
+  const digits = phone.replace(/\D/g, "");
+  return digits.length >= 8 && digits.length <= 15;
+}
+
 export function isAllowedWebsite(value) {
   if (!value) return true;
   try {
@@ -79,7 +89,7 @@ export function validateEnquiry(input) {
     };
   }
 
-  const fields = ["name", "email", "business", "website", "service", "message", "company_website_confirm", "page"];
+  const fields = ["name", "email", "phone", "business", "website", "service", "message", "company_website_confirm", "page"];
   for (const field of fields) {
     if (input[field] != null && typeof input[field] !== "string") {
       errors[field] = "Use plain text for this field.";
@@ -91,6 +101,7 @@ export function validateEnquiry(input) {
 
   const name = (asString(input.name) || "").trim();
   const email = stripHeaderBreaks(asString(input.email) || "");
+  const phone = (asString(input.phone) || "").trim();
   const business = (asString(input.business) || "").trim();
   const website = (asString(input.website) || "").trim();
   const service = (asString(input.service) || "").trim();
@@ -106,6 +117,15 @@ export function validateEnquiry(input) {
   if (!errors.email) {
     if (!email) errors.email = "Enter your email.";
     else if (!isValidEmail(email)) errors.email = "Enter an email address Lab21 can reply to.";
+  }
+
+  if (!errors.phone) {
+    const phoneOptional = service === "Privacy request";
+    if (!phone) {
+      if (!phoneOptional) errors.phone = "Enter your phone number.";
+    } else if (!isValidPhone(asString(input.phone) || "")) {
+      errors.phone = "Enter a phone number Lab21 can call.";
+    }
   }
 
   if (!errors.business && business.length > 120) errors.business = "Use 120 characters or fewer.";
@@ -129,7 +149,7 @@ export function validateEnquiry(input) {
     errors,
     honeypotFilled: honeypot.length > 0,
     tooFast: Number.isFinite(startedAt) && Date.now() - startedAt < MIN_FILL_MS,
-    data: { name, email, business, website, service, message },
+    data: { name, email, phone, business, website, service, message },
   };
 }
 
@@ -302,6 +322,7 @@ async function sendEmail(env, data) {
   const rows = [
     ["Name", data.name],
     ["Reply-to (unverified, supplied by the visitor)", replyTo],
+    ["Phone", data.phone || "—"],
     ["Business", data.business || "—"],
     ["Website", data.website || "—"],
     ["Need", data.service],

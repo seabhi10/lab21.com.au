@@ -13,6 +13,17 @@
   if (form) form.noValidate = true;
   if (pageField) pageField.value = window.location.href.split("#")[0] + "#enquire";
 
+  function syncPhoneRequirement() {
+    if (!form || !form.elements.phone) return;
+    var service = form.querySelector('input[name="service"]:checked');
+    var optional = !!(service && service.value === "Privacy request");
+    form.elements.phone.required = !optional;
+    var label = document.querySelector('label[for="enquiry-phone"]');
+    if (label) label.textContent = optional ? "Phone number" : "Phone number (required)";
+  }
+
+  syncPhoneRequirement();
+
   function endpoint() {
     return (form && (form.getAttribute("data-endpoint") || form.getAttribute("action"))) || "";
   }
@@ -60,6 +71,7 @@
       var radio = form.querySelector('input[name="service"][value="' + service + '"]');
       if (radio) radio.checked = true;
     }
+    syncPhoneRequirement();
     if (typeof dialog.showModal === "function") dialog.showModal();
     else dialog.setAttribute("open", "");
     focusName();
@@ -216,23 +228,39 @@
     }
   }
 
+  function isValidPhone(value) {
+    if (typeof value !== "string") return false;
+    var phone = value.trim();
+    if (!phone || phone.length > 30) return false;
+    if (!/^\+?[0-9 ().\-\u00A0]+$/.test(phone)) return false;
+    var digits = phone.replace(/\D/g, "");
+    return digits.length >= 8 && digits.length <= 15;
+  }
+
   function validate() {
     var errors = {};
     var name = form.elements.name.value.trim();
     var email = form.elements.email.value.trim();
+    var phone = form.elements.phone.value.trim();
     var message = form.elements.message.value.trim();
     var service = form.querySelector('input[name="service"]:checked');
     if (!name) errors.name = "Enter your name.";
     else if (name.length > 100) errors.name = "Use 100 characters or fewer.";
     if (!email) errors.email = "Enter your email.";
     else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 200) errors.email = "Enter an email address Lab21 can reply to.";
+    var phoneOptional = !!(service && service.value === "Privacy request");
+    if (!phone) {
+      if (!phoneOptional) errors.phone = "Enter your phone number.";
+    } else if (!isValidPhone(form.elements.phone.value)) {
+      errors.phone = "Enter a phone number Lab21 can call.";
+    }
     if (!service) errors.service = "Choose what you need.";
     if (!message) errors.message = "Tell Lab21 a little about the website.";
     else if (message.length < 10) errors.message = "Use at least 10 characters.";
     else if (message.length > 3000) errors.message = "Use 3000 characters or fewer.";
     var website = normalizeWebsite(form.elements.website.value);
     if (website && !isAllowedWebsite(website)) errors.website = "Use a website address that starts with http:// or https://.";
-    ["name", "email", "business", "website", "service", "message"].forEach(function (key) {
+    ["name", "email", "phone", "business", "website", "service", "message"].forEach(function (key) {
       fieldError(key, errors[key] || "");
     });
     return errors;
@@ -287,6 +315,7 @@
       var payload = {
         name: form.elements.name.value.trim(),
         email: form.elements.email.value.trim(),
+        phone: form.elements.phone.value.trim(),
         business: form.elements.business.value.trim(),
         website: normalizeWebsite(form.elements.website.value),
         service: (form.querySelector('input[name="service"]:checked') || {}).value || "",
@@ -304,6 +333,12 @@
         });
       }).then(function (result) {
         if (result.response.ok && result.data && result.data.ok === true) {
+          var reply = document.getElementById("enquiry-success-reply");
+          if (reply) {
+            reply.textContent = form.elements.phone.value.trim()
+              ? "Lab21 will reply by email or phone."
+              : "Lab21 will reply by email.";
+          }
           form.hidden = true;
           success.hidden = false;
           success.focus();
@@ -350,6 +385,9 @@
     form.addEventListener("input", function (event) {
       var name = event.target && event.target.name;
       if (name && event.target.getAttribute("aria-invalid") === "true") validate();
+    });
+    form.addEventListener("change", function (event) {
+      if (event.target && event.target.name === "service") syncPhoneRequirement();
     });
   }
 })();

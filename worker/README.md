@@ -23,7 +23,8 @@ The Worker is deployed at `https://lab21-enquiry.abhishek-joseph.workers.dev/`. 
 - The request body is capped at 32 KB while it is read.
 - JSON responses: `200 {ok:true}`, `400 {ok:false, errors:{field:msg}}`, `403`, `413`, `415`, `429`, or `500` with a generic message.
 - Form-encoded posts return a plain HTML page with a link back to lab21.com.au.
-- Required fields: name, email, service, message. Business name and website are optional. Website must be empty or an `http://` or `https://` URL. There is no budget field.
+- Required fields: name, email, service, message. Phone is required unless the service is `Privacy request`. Business name and website are optional. Website must be empty or an `http://` or `https://` URL. There is no budget field.
+- Phone, when present, must be a string of at most 30 characters, using only digits, spaces, non-breaking spaces, `+`, `(`, `)`, `-` and `.`, with `+` only at the start, and 8 to 15 digits. Empty phone returns "Enter your phone number." An invalid phone returns "Enter a phone number Lab21 can call." A privacy request may omit the phone; the email then shows `—`.
 - Email must be one plain address. Commas, semicolons, angle brackets, quotes, spaces and control characters are rejected.
 - A filled honeypot returns a fake success and does not send.
 - The start-timestamp check is a weak signal only. A timestamp under 3 seconds old is rejected. A missing timestamp is allowed so the form still works without JavaScript.

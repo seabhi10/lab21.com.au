@@ -256,7 +256,7 @@
 <section class="section" id="who" aria-labelledby="who-heading">
 <div class="wrap who-grid">
 <h2 id="who-heading">Working with Lab21</h2>
-<p class="who-line">You’ll have one dedicated person who answers your messages and gets your work done.</p>
+<p class="who-line">From your first message to launch and beyond, one dedicated person is on hand to help and get things done.</p>
 </div>
 </section>
 
@@ -313,6 +313,11 @@
 <p class="field-error" id="error-email" hidden></p>
 </div>
 <div class="field">
+<label for="enquiry-phone">Phone number (required)</label>
+<input id="enquiry-phone" name="phone" type="tel" autocomplete="tel" maxlength="30">
+<p class="field-error" id="error-phone" hidden></p>
+</div>
+<div class="field">
 <label for="enquiry-business">Business name</label>
 <input id="enquiry-business" name="business" type="text" autocomplete="organization" maxlength="120">
 <p class="field-error" id="error-business" hidden></p>
@@ -328,6 +333,7 @@
 <label class="chip"><input type="radio" name="service" value="Ongoing care"> Ongoing care</label>
 <label class="chip"><input type="radio" name="service" value="A consistent look"> A consistent look</label>
 <label class="chip"><input type="radio" name="service" value="Not sure yet"> Not sure yet</label>
+<label class="chip"><input type="radio" name="service" value="Privacy request"> Privacy request</label>
 <p class="field-error" id="error-service" hidden></p>
 </fieldset>
 <div class="field">
@@ -346,7 +352,7 @@
 </form>
 <div class="enquiry-success" id="enquiry-success" hidden tabindex="-1" role="status">
 <h3>Thank you. Your enquiry has been sent.</h3>
-<p>Lab21 will reply by email.</p>
+<p id="enquiry-success-reply">Lab21 will reply by email or phone.</p>
 </div>
 </div>
 </div>
