@@ -1262,6 +1262,7 @@ nav a[aria-current="page"] {
 .page-guide .breadcrumb ol {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 0.45rem;
   margin: 0;
   padding: 0;
@@ -1269,7 +1270,8 @@ nav a[aria-current="page"] {
   color: var(--ink-soft);
   font-size: 0.9375rem;
 }
-.page-guide .breadcrumb a { text-decoration: underline; }
+.page-guide .breadcrumb li { display: flex; align-items: center; gap: 0.45rem; }
+.page-guide .breadcrumb a { padding: 0; text-decoration: underline; }
 .page-guide .guide h1 {
   margin: 0;
   max-width: 42rem;
@@ -1321,7 +1323,7 @@ nav a[aria-current="page"] {
   font-size: 1.75rem;
   line-height: 1.12;
   letter-spacing: -0.025em;
-  scroll-margin-top: var(--header-offset);
+  scroll-margin-top: 0;
 }
 .page-guide .guide-body h2:first-child { margin-top: 32px; }
 .page-guide .guide-body h3 {
@@ -1486,6 +1488,21 @@ nav a[aria-current="page"] {
 @media (max-width: 390px) {
   .page-work .close-enquire,
   .page-guide .close-enquire { width: 100%; }
+}
+
+@media (max-width: 459px) {
+  .page > .site-header nav {
+    gap: 0.1rem 0.15rem;
+  }
+  .page > .site-header nav a {
+    padding-inline: 0.28rem;
+  }
+  .page > .site-header nav a.enquire {
+    padding-inline: 0.7rem;
+  }
+  .page-privacy > .site-header {
+    position: static;
+  }
 }
 
 @media print {
