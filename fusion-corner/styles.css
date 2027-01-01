@@ -282,6 +282,10 @@ a { color: inherit; }
   border-radius: 4px 4px 0 0;
 }
 
+@media (max-width: 859px) {
+  .hero-photo img { aspect-ratio: 1 / 1; }
+}
+
 .section { padding: 72px 0; }
 
 .section-cream { background: var(--cream); }
@@ -473,7 +477,7 @@ a { color: inherit; }
 
 @media (min-width: 860px) {
   .hero-grid {
-    grid-template-columns: minmax(0, 1.15fr) minmax(280px, 460px);
+    grid-template-columns: minmax(0, 1.15fr) minmax(240px, 350px);
     align-items: center;
     gap: 40px;
   }
