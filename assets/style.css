@@ -1191,7 +1191,7 @@ nav a[aria-current="page"] {
   border-radius: 2px;
   background: var(--paper);
 }
-.page-work .concept-desktop img { aspect-ratio: 1280 / 760; }
+.page-work .concept-desktop img { aspect-ratio: 1280 / 608; }
 .page-work .concept-phone img { aspect-ratio: 390 / 844; }
 .page-work .concept-panel figcaption {
   margin-top: 10px;
